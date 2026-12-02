@@ -65,10 +65,6 @@ on:
       block_hosts:
         description: Hosts the app must not reach during tests (analytics, ads), space-separated
         default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com"
-      command:
-        description: Test TRACE Command in a desktop browser
-        type: boolean
-        default: true
       record_video:
         description: Record each phone's screen (encrypted with the results)
         type: boolean
@@ -533,7 +529,6 @@ jobs:
         with: { name: "results-${{ matrix.persona }}", path: results.enc/, retention-days: 14 }
 
   command:
-    if: inputs.command
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
