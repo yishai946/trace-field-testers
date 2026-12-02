@@ -49,8 +49,8 @@
       35.128
     ],
     "device": {
-      "simulator": "iPhone 16",
-      "ios": 18,
+      "simulator": "iPhone 17",
+      "ios": 26,
       "text_size": "large",
       "theme": "light"
     }
