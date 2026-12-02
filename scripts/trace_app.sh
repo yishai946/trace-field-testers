@@ -22,6 +22,6 @@ else
   SCHEME=$(basename "$WORKSPACE" .xcworkspace)
   xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator \
     -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" \
-    EXCLUDED_ARCHS=x86_64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+    EXCLUDED_ARCHS=x86_64 ONLY_ACTIVE_ARCH=YES build
   cp -R "$RUNNER_TEMP/dd/Build/Products/Release-iphonesimulator/$SCHEME.app" "$OUT/TraceField.app"
 fi
