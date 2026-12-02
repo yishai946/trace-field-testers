@@ -531,7 +531,7 @@ jobs:
   command:
     if: inputs.android_personas != 'none'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -549,6 +549,8 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MODEL: ${{ inputs.model }}
+          BRIEF: ${{ inputs.brief }}
+          RECORD_VIDEO: ${{ inputs.record_video }}
           TRACE_API: https://api-production-fabb12e4.up.railway.app
           TRACE_ORIGIN: https://command-production-dd0e7fe2.up.railway.app
           COMMANDER_EMAIL: ${{ secrets.COMMANDER_EMAIL }}
