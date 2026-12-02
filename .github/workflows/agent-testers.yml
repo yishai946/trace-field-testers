@@ -638,3 +638,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "results-${{ matrix.persona }}", path: results.enc/, retention-days: 14 }
+
+  # Removes the missions this run opened. The database address is given to this job only, never to an agent.
+  cleanup:
+    needs: [command, android, ios]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Delete this run's missions
+        env:
+          DATABASE_URL: ${{ secrets.QA_DATABASE_URL }}
+          COMMANDER_EMAIL: ${{ secrets.COMMANDER_EMAIL }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then echo "QA_DATABASE_URL is not set: nothing deleted"; exit 0; fi
+          SINCE=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -q .run_started_at)
+          bash scripts/cleanup.sh "$SINCE" --apply
+
