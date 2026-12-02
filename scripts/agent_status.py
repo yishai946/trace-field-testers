@@ -79,8 +79,6 @@ def describe(status, details):
     parts = []
     if "num_turns" in details:
         parts.append(f"{details['num_turns']} turns")
-    if "total_cost_usd" in details:
-        parts.append(f"${details['total_cost_usd']:.2f}")
     label = {"finished": "finished", "max_turns": "used all its turns"}.get(status) or PROBLEMS[status][1]
     return label + (f" ({', '.join(parts)})" if parts else "")
 

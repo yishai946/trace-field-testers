@@ -41,6 +41,7 @@ python3 scripts/ios/screen.py "$RUNNER_TEMP/warmup" 00 >/dev/null 2>&1 || true
 REC=""
 if [ "${RECORD_VIDEO:-false}" = true ]; then
   mkdir -p "results/$PERSONA/video"
+  date +%s > "results/$PERSONA/video/start.txt"
   set -m   # own process group: a background job of a script would ignore the SIGINT that ends the file
   xcrun simctl io "$UDID" recordVideo --codec=h264 --force "results/$PERSONA/video/rec_01.mp4" > "$RUNNER_TEMP/rec.log" 2>&1 &
   REC=$!; set +m; sleep 2

@@ -42,3 +42,6 @@ if python3 -c "" 2>/dev/null; then   # Windows without Python: the results are t
   [ -n "${SUMMARY_WEBHOOK_URL:-}" ] && python3 "$(dirname "$0")/notify.py" "$OUT" || true
 fi
 echo "How did it go? Tell us what it found, or where it got in the way: https://github.com/pierridotite/mobile-agent-testers/issues/new?template=usage-feedback.yml"
+if ls "$OUT"/*/results/*/video/*.{mp4,webm} >/dev/null 2>&1 || find "$OUT" -path "*/video/*" -name "*.mp4" | grep -q .; then
+  python3 "$(dirname "$0")/combine_video.py" "$OUT" || echo "the combined video failed: is ffmpeg installed?"
+fi

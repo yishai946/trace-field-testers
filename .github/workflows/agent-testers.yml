@@ -530,6 +530,7 @@ jobs:
 
   command:
     if: inputs.android_personas != 'none'
+    needs: usage_start
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -656,4 +657,34 @@ jobs:
           if [ -z "$DATABASE_URL" ]; then echo "QA_DATABASE_URL is not set: nothing deleted"; exit 0; fi
           SINCE=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -q .run_started_at)
           bash scripts/cleanup.sh "$SINCE" --apply
+
+  # What the run used of the Claude plan, shown on the run's summary page
+  usage:
+    needs: [usage_start, command, android, ios]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: npm install -g --silent @anthropic-ai/claude-code
+      - name: Plan usage of this run
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          BEFORE: ${{ needs.usage_start.outputs.windows }}
+        run: |
+          AFTER=$(python3 scripts/usage.py read)
+          { echo "## צריכה מתוכנית Claude"; echo; python3 scripts/usage.py report "$BEFORE" "$AFTER"; echo; echo "כולל כל שימוש אחר בחשבון בזמן הריצה."; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  usage_start:
+    runs-on: ubuntu-latest
+    outputs:
+      windows: ${{ steps.read.outputs.windows }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: npm install -g --silent @anthropic-ai/claude-code
+      - id: read
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: echo "windows=$(python3 scripts/usage.py read)" >> "$GITHUB_OUTPUT"
 

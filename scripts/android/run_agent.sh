@@ -81,6 +81,7 @@ if [ "${RECORD_VIDEO:-false}" = true ]; then
   SZ=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${SZ%x*}; H=${SZ#*x}
   RW=$((W * 2 / 3 / 16 * 16)); RH=$((H * RW / W / 16 * 16))   # 2/3 size, multiples of 16 for the encoder
   rm -f /tmp/stop-rec
+  mkdir -p "results/$PERSONA/video"; date +%s > "results/$PERSONA/video/start.txt"
   # screenrecord stops at 180 s: chain files until the agent is done
   ( i=0; opt="--size ${RW}x${RH}"
     while [ ! -f /tmp/stop-rec ] && [ $i -lt 40 ]; do
