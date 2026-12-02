@@ -32,7 +32,7 @@ on:
       android_build:
         description: "Custom Android build command or prebuilt download (optional, then set apk_path)"
         default: >-
-          gh run download "$(gh run list -R yishai946/Trace -w field-android-apk.yml -b dev -s success -L 1 --json databaseId -q '.[0].databaseId')" -R yishai946/Trace -n TraceField-Release-apk -D dist
+          gh run download "$(gh run list -R yishai946/Trace -w field-android-apk.yml -b dev -L 20 --json databaseId,conclusion -q '[.[] | select(.conclusion == "success")][0].databaseId')" -R yishai946/Trace -n TraceField-Release-apk -D dist
       apk_path:
         description: Path of the .apk produced by android_build
         default: dist/TraceField.apk
