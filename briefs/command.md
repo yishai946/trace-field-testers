@@ -9,8 +9,8 @@ server is a test environment. You drive a real browser (the Playwright tools); s
 - `bash scripts/commander.sh login` prints the address of Command, the email and the password.
 - `bash scripts/simulate.sh <join code> <scenario> <count>` starts simulated searchers in the background. Scenarios:
   walk, outside, gps-lost, silent, offline, low-battery, sos, report, sighting, finish. The first searcher plays the
-  scenario on their third sample after being assigned. Run it again with another scenario for the next event (the same
-  phones sign in again). Read `results/command/sim.log`.
+  scenario on their third sample after being assigned. Run it again with another scenario for the next event: it stops
+  the previous searchers and the same phones sign in again. Read `results/command/sim.log`.
 - `sleep 10`, and Read on files under `results/`.
 
 ## Rules

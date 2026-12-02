@@ -529,6 +529,7 @@ jobs:
         with: { name: "results-${{ matrix.persona }}", path: results.enc/, retention-days: 14 }
 
   command:
+    if: inputs.android_personas != 'none'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
