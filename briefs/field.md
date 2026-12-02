@@ -17,6 +17,7 @@ environment. The commander is a script that you run; it also checks what your ph
 - Screenshot after every action and look at it. Never clear app data or reinstall.
 - A blocked step is a finding. Try one other way, then go on to the next step that is still possible.
 - A `FAIL` from the commander is a finding: wait 15 seconds and run it once more before you record it.
+- If the keyboard hides a button, press Back once to close it (report it as a finding the first time only).
 - Budget: about 150 actions. Write everything under `results/<persona>/`.
 
 ## The scenario, in order
