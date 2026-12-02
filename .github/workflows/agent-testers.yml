@@ -10,10 +10,10 @@ on:
     inputs:
       android_personas:
         description: Android personas from personas.json (comma-separated, all = every Android persona, none = skip Android)
-        default: "noa"
+        default: "noa,avi"
       ios_personas:
         description: iOS personas from personas.json (comma-separated, all = every iOS persona, none = skip iOS)
-        default: "none"
+        default: "tamar"
       web_personas:
         description: Web personas from personas.json, a phone's browser on web_url (comma-separated, all = every web persona, none = skip the web)
         default: "none"
@@ -31,17 +31,16 @@ on:
         default: auto
       android_build:
         description: "Custom Android build command or prebuilt download (optional, then set apk_path)"
-        default: >-
-          gh run download "$(gh run list -R yishai946/Trace -w field-android-apk.yml -b dev -L 20 --json databaseId,conclusion -q '[.[] | select(.conclusion == "success")][0].databaseId')" -R yishai946/Trace -n TraceField-Release-apk -D dist
+        default: bash "$GITHUB_WORKSPACE/scripts/trace_app.sh" android
       apk_path:
         description: Path of the .apk produced by android_build
         default: dist/TraceField.apk
       ios_build:
         description: "Custom iOS build command or prebuilt download (optional, then set ios_app_path)"
-        default: ""
+        default: bash "$GITHUB_WORKSPACE/scripts/trace_app.sh" ios
       ios_app_path:
         description: Path of the Simulator .app produced by ios_build
-        default: ""
+        default: dist/TraceField.app
       build_args:
         description: "Extra arguments for the automatic build, both platforms: --dart-define=API_URL=https://... for Flutter, Gradle and xcodebuild arguments for the others. Public on a public repo: put keys in the BUILD_ARGS secret"
         default: ""
@@ -66,6 +65,10 @@ on:
       block_hosts:
         description: Hosts the app must not reach during tests (analytics, ads), space-separated
         default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com"
+      command:
+        description: Test TRACE Command in a desktop browser
+        type: boolean
+        default: true
       record_video:
         description: Record each phone's screen (encrypted with the results)
         type: boolean
@@ -156,8 +159,15 @@ jobs:
           path: ~/.npm
           key: npm-android-${{ hashFiles('**/package-lock.json') }}
           restore-keys: npm-android-
+      - uses: actions/checkout@v4
+        with: { repository: yishai946/Trace, ref: dev, path: .trace, persist-credentials: false }
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: .trace/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
       - name: Build APK (any framework, log kept private)
         env:
+          EXPO_PUBLIC_MAPTILER_API_KEY: ${{ secrets.MAPTILER_KEY }}
           APP_DIR: ${{ inputs.source_repo != '' && format('src/{0}', inputs.app_dir) || inputs.app_dir }}
           BUILD_COMMAND: ${{ inputs.android_build }}
           GH_TOKEN: ${{ github.token }}
@@ -220,8 +230,15 @@ jobs:
             ~/Library/Caches/CocoaPods
           key: npm-pods-ios-${{ hashFiles('**/package-lock.json') }}
           restore-keys: npm-pods-ios-
+      - uses: actions/checkout@v4
+        with: { repository: yishai946/Trace, ref: dev, path: .trace, persist-credentials: false }
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: .trace/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
       - name: Build Simulator .app (any framework, arm64, unsigned, log kept private)
         env:
+          EXPO_PUBLIC_MAPTILER_API_KEY: ${{ secrets.MAPTILER_KEY }}
           APP_DIR: ${{ inputs.source_repo != '' && format('src/{0}', inputs.app_dir) || inputs.app_dir }}
           BUILD_COMMAND: ${{ inputs.ios_build }}
           BUILD_ARGS: ${{ inputs.build_args }}
@@ -416,6 +433,14 @@ jobs:
         run: |
           openssl enc -d -aes-256-cbc -pbkdf2 -in app-ios.tgz.enc -out app-ios.tgz -pass env:ARTIFACT_PASSPHRASE
           mkdir -p app && tar xzf app-ios.tgz -C app
+      - uses: actions/checkout@v4
+        with: { repository: yishai946/Trace, ref: dev, path: .trace, persist-credentials: false }
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: .trace/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: pnpm install --frozen-lockfile --filter "@trace/api..."
+        working-directory: .trace
       - name: Latest Xcode
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
       - name: Tools (AXe, Pillow, Claude Code)
@@ -474,6 +499,11 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PERSONA: ${{ matrix.persona }}
+          TRACE_API: https://api-production-fabb12e4.up.railway.app
+          TRACE_ORIGIN: https://command-production-dd0e7fe2.up.railway.app
+          COMMANDER_EMAIL: ${{ secrets.COMMANDER_EMAIL }}
+          COMMANDER_PASSWORD: ${{ secrets.COMMANDER_PASSWORD }}
+          TEST_OTP_CODE: ${{ secrets.TEST_OTP_CODE }}
           TEXT_SIZE: ${{ matrix.text_size }}
           THEME: ${{ matrix.theme }}
           INCREASE_CONTRAST: ${{ matrix.increase_contrast }}
@@ -501,6 +531,43 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "results-${{ matrix.persona }}", path: results.enc/, retention-days: 14 }
+
+  command:
+    if: inputs.command
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: yishai946/Trace, ref: dev, path: .trace, persist-credentials: false }
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: .trace/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: pnpm install --frozen-lockfile --filter "@trace/api..."
+        working-directory: .trace
+      - run: npm install -g --silent @anthropic-ai/claude-code @playwright/mcp@0.0.86
+      - name: Agent
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          TRACE_API: https://api-production-fabb12e4.up.railway.app
+          TRACE_ORIGIN: https://command-production-dd0e7fe2.up.railway.app
+          COMMANDER_EMAIL: ${{ secrets.COMMANDER_EMAIL }}
+          COMMANDER_PASSWORD: ${{ secrets.COMMANDER_PASSWORD }}
+          TEST_OTP_CODE: ${{ secrets.TEST_OTP_CODE }}
+        run: bash scripts/run_command.sh
+      - name: Restore the workflow's own scripts
+        if: always()
+        run: git checkout -- scripts results_public.pem
+      - name: Encrypt results
+        if: always()
+        run: bash scripts/encrypt_results.sh command
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: results-command, path: results.enc/, retention-days: 14 }
 
   web:
     needs: plan

@@ -37,7 +37,7 @@ for key in "$OUT"/enc/*/*.key.bin; do
 done
 echo "Decrypted into $OUT"
 if python3 -c "" 2>/dev/null; then   # Windows without Python: the results are there, only the summary is skipped
-  python3 "$(dirname "$0")/summarize.py" "$OUT" > "$OUT/SUMMARY.md" && echo "Summary: $OUT/SUMMARY.md"
+  python3 "$(dirname "$0")/summarize.py" "$OUT" > "$OUT/SUMMARY.md" && cat "$(dirname "$0")/../MANUAL_TESTS.md" >> "$OUT/SUMMARY.md" && echo "Summary: $OUT/SUMMARY.md"
   # opt-in: a short version to your Slack or Discord webhook, from this machine only
   [ -n "${SUMMARY_WEBHOOK_URL:-}" ] && python3 "$(dirname "$0")/notify.py" "$OUT" || true
 fi

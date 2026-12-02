@@ -11,8 +11,9 @@ f=sorted(glob.glob('results/**/*.png',recursive=True),key=os.path.getmtime)
 print(Image.open(f[-1]).size[1] if f else 844)" 2>/dev/null || echo 844)
 }
 case "${1:-}" in
+  gps) xcrun simctl location "$UDID" set "$2,$3" ;;
   tap) axe tap -x "$2" -y "$3" --udid "$UDID" ;;
-  long-press) axe touch -x "$2" -y "$3" --down --up --delay 1 --udid "$UDID" ;;
+  long-press) axe touch -x "$2" -y "$3" --down --up --delay "${4:-1}" --udid "$UDID" ;;
   swipe) axe swipe --start-x "$2" --start-y "$3" --end-x "$4" --end-y "$5" --duration 0.5 --udid "$UDID" ;;
   scroll) size; x=$((W / 2))
     if [ "${2:-down}" = down ]; then axe swipe --start-x $x --start-y $((H * 3 / 4)) --end-x $x --end-y $((H / 4)) --duration 0.5 --udid "$UDID"
