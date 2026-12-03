@@ -7,6 +7,11 @@ BRIEF_FILE=briefs/command.md
 case "${BRIEF:-}" in *ui-*) BRIEF_FILE=briefs/ui-command.md ;; esac
 VIDEO=""
 RECORDING=""
+# Recording needs Playwright's own ffmpeg: without it every browser call fails, so no ffmpeg means no video, not no test
+if [ "${RECORD_VIDEO:-false}" = true ] && ! npx -y playwright-core@1.66.0-alpha-2026-11-18 install ffmpeg; then
+  echo "::warning::ffmpeg could not be installed: the Command test runs without video"
+  RECORD_VIDEO=false
+fi
 if [ "${RECORD_VIDEO:-false}" = true ]; then
   mkdir -p results/command/video
   printf '{"browser":{"contextOptions":{"recordVideo":{"dir":"%s","size":{"width":1440,"height":900}}}}}' \
