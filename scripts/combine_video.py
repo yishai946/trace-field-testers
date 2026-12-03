@@ -2,7 +2,8 @@
 
 Usage: python3 scripts/combine_video.py <collected run dir>     # writes <run dir>/all-screens.mp4
 
-Left to right: Command, then the phones by name, each with its name on top. The same moment is shown on every screen. A
+Left to right: Command, the regular Android phone (noa) and the iPhone (tamar); the other recordings stay in their own
+folders. Each with its name on top. The same moment is shown on every screen. A
 screen is black before its recording starts and keeps its last frame after.
 """
 import subprocess
@@ -10,6 +11,7 @@ import sys
 from pathlib import Path
 
 HEIGHT, FPS = 900, 10
+SHOWN = ("command", "noa", "tamar")   # the combined video: more phones make each one too small to follow
 FONTS = ["C:/Windows/Fonts/arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf",
          "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
 
@@ -77,7 +79,7 @@ def command(found, target):
 def groups(found):
     """The scenario testers and the UI hunters ("-ui") each get their own video."""
     split = [("", [f for f in found if not f[0].endswith("-ui")]), ("-ui", [f for f in found if f[0].endswith("-ui")])]
-    return [(suffix, group) for suffix, group in split if group]
+    return [(suffix, [f for f in group if f[0].removesuffix("-ui") in SHOWN] or group) for suffix, group in split if group]
 
 
 def main(argv):
