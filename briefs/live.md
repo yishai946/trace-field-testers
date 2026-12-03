@@ -1,44 +1,66 @@
-# One live search operation: a commander and three searchers
+# One live search operation: a commander and two searchers
 
-Four testers on four machines work in ONE mission at the same time: `command` (TRACE Command in a browser), and the
-searchers `noa` (Android, Pixel 7), `avi` (Android, small phone, large text) and `tamar` (iPhone). The server is the
-only link between you: you learn what the others did from your own screen.
+Three testers on three machines work in ONE mission at the same time: `command` (TRACE Command in a browser), and the
+searchers `noa` (Android, Pixel 7) and `tamar` (iPhone). Behave like real people in a real operation.
 
 ## How you stay in step
-- The commander announces every phase with a mission message to everyone, starting with `PHASE <n>`. That message is
-  also under test: it should reach the phones inside the app (there are no push notifications).
-- Searchers do not depend on the phone to know when to go on: `python3 scripts/live.py phase <n>` asks the server (it
-  works while your phone is offline or before you joined) and says how long ago it was sent. Then look at the phone:
-  did the app show it by itself (badge, list), and after how long? Sent but not on the phone within 1 minute, while
-  online and joined, is a finding.
-- Waiting: run it again, or `sleep 20` and look again. Searchers wait for a phase up to **8 minutes**, the commander
-  waits for the searchers' actions up to **4 minutes**. When time is up, record a finding (what you waited for, since when), and go on.
-  Never stop the mission because one tester is missing.
-- Every time you see something the others caused (a join, a message, a report, SOS, a status), write down the time on
-  your screen and how long it took. Something that needs a reload or a tab switch to appear is a finding.
+- Everyone knows the script below. **Nobody announces steps and nothing tells you that the others are done.** Each step
+  has a cue: something you can only learn from your own TRACE screen (or your own watch). Keep looking, and act when you
+  notice it. Never ask the server whether a step is ready, and never send a message whose only purpose is to move the
+  test on.
+- The commander writes messages only where the script has one, in the words a real commander would use, in Hebrew.
+- Waiting: `sleep 20`, look again, the way a person glances at the phone. Do not reload or restart the app just because
+  you wait.
+- A cue that did not come in **8 minutes** (searchers) or **4 minutes** (commander): record a finding (what you
+  expected, since when), then do what a real user would (open other tabs, reopen the app) and note whether that showed
+  it. Still nothing: go on to the next step whose cue you can see. Never stop the operation because one tester is
+  missing.
+- This is also a test of how understandable TRACE is. For every cue write down: the clock time you noticed it, how it
+  reached you (by itself on the open screen, a badge, only after you went looking), and whether it was clear what had
+  happened and what to do now.
 
-## The phases
-| # | Commander | noa | avi | tamar |
-|---|-----------|-----|-----|-------|
-| 0 | Creates the mission and two polygons | Signs in, tries a wrong join code, then joins | Signs in, joins | Signs in, does NOT join yet |
-| 1 | Sees noa and avi appear; assigns noa to the first polygon, avi to the second; announces | Sees the polygon, starts the search, walks inside | Same, in the second | Joins now, in the middle of the operation (`PHASE 1` is not visible before joining) |
-| 2 | Sees tamar appear; assigns her to the first polygon; announces | Sees that another searcher is in the polygon | - | Sees the polygon, starts, walks inside |
-| 3 | Sends: a critical message to all, a normal one to noa only, an important one to the second polygon only; checks delivery and acknowledgement of each | Acknowledges; must NOT get the polygon message | Acknowledges; gets the polygon message, not noa's | Acknowledges; must get neither of the targeted ones |
-| 4 | Opens the report and its photo; accepts the sighting as the last known position; announces | Sends a report with a photo | Sends a sighting | Checks the missing person details show the new position (after the announcement) |
-| 5 | While noa is offline sends an important message to noa; later checks the offline report arrived once, with its real time | Turns the network off, sends a report, waits 2 minutes, turns it on | - | Sends a report without a photo |
-| 6 | Checks the warnings: low battery, outside the polygon | - | Battery 10%, then walks outside the polygon for 2 minutes, then back | - |
-| 7 | From the Reports tab: is the SOS impossible to miss? Handles and closes tamar's | Sees tamar's SOS (same polygon); after it is closed, sends an SOS and cancels it | Says whether an SOS of another polygon reaches this phone | Sends an SOS; sees it was closed |
-| 8 | Pauses the mission, later resumes | Sees it paused; tries to send a report while paused | Turns the network off before the pause, on after the resume: what does the phone show? | Sees paused, then resumed; starts again |
-| 9 | Moves avi to the first polygon and changes that polygon's shape | Sees the new shape without restarting | Sees the new assignment | Sees the new shape |
-| 10 | Marks the second polygon completed; checks coverage and routes of all three | - | - | Finishes the search (not the activity) |
-| 11 | Removes avi from the mission; after avi rejoins, assigns again | - | Sees the removal, tries to send something, then rejoins with the code | - |
-| 12 | Sees noa leave | Finishes the activity | - | - |
-| 13 | While avi is offline ends the mission (located); checks it is read-only, the timeline tells the whole story, history opens it | Says what the phone shows after leaving | Network off before `PHASE 13`, on 2 minutes later: sees the mission ended | Sees the mission ended; tries SOS and messages |
-
-Searchers: for phase 13 avi turns the network off right after `PHASE 12`.
+## The script
+| # | Who acts | Cue | What they do |
+|---|----------|-----|--------------|
+| 0 | command | start | Creates the mission and two polygons |
+| 0 | noa | got the join code | Signs in, tries a wrong join code, then joins |
+| 1 | command | noa appears | Assigns noa to polygon A |
+| 1 | noa | sees an assignment | Starts the search and walks inside |
+| 2 | tamar | 5 minutes after getting the join code | Arrives late: signs in and joins the running operation. Is it clear what is going on? |
+| 2 | command | tamar appears | Assigns tamar to polygon B |
+| 2 | tamar | sees an assignment | Starts and walks inside |
+| 3 | command | both are searching | Sends a critical message to all, a normal one to noa only, an important one to polygon B only; watches delivery and acknowledgements |
+| 3 | noa, tamar | messages arrive | Acknowledge. noa must not get the polygon B message, tamar must not get noa's |
+| 4 | noa | acknowledged the critical message | Sends a report with a photo |
+| 4 | tamar | acknowledged the critical message | Sends a sighting |
+| 4 | command | report and sighting appear | Opens the report and its photo; accepts the sighting as the last known position |
+| 5 | noa | the missing person details show a new position | Loses signal: network off, sends a report, waits 3 minutes, network on |
+| 5 | command | 1 minute after accepting the sighting | Sends an important message to noa; later checks that it arrived, and the offline report arrived once with its real time |
+| 6 | noa | the late message arrived and was acknowledged | Battery 10%, walks outside the polygon for 3 minutes, then back |
+| 6 | command | warnings show up (low battery, outside the polygon) | Is it noticeable without looking for it? Tells noa in a message |
+| 7 | tamar | 8 minutes after seeing the new last known position | Something happened: sends an SOS, with no warning to anyone |
+| 7 | command | the SOS reaches the screen | Was it impossible to miss, wherever you were? Handles it as you would and closes it |
+| 7 | tamar | sees the SOS was closed | Is it clear help was handled? |
+| 7 | noa | back inside the polygon for 2 minutes | Sends an SOS by mistake and cancels it. Throughout: does tamar's SOS of another polygon reach this phone? |
+| 8 | command | both SOS are over | Says it is about to pause, pauses the mission, resumes 3 minutes later |
+| 8 | tamar | sees the pause | Tries to send a report while paused; works again after the resume |
+| 8 | noa | sees the pause | Loses signal for 5 minutes: what does the phone show before and after it is back? |
+| 9 | command | resumed for 3 minutes | Moves tamar to polygon A and changes its shape; marks polygon B completed; checks coverage and routes |
+| 9 | noa, tamar | assignment or shape changes | Is the change noticed without restarting the app? Do you see the other searcher in your polygon? |
+| 10 | command | tamar shows in polygon A | Sends tamar a message asking to finish the search |
+| 10 | tamar | that message | Finishes the search (not the activity) |
+| 11 | command | tamar's search shows finished | Removes tamar from the mission (a mistake); after the rejoin, assigns again |
+| 11 | tamar | sees the removal | Tries to send something, rejoins with the code |
+| 12 | command | tamar is back | Asks tamar to finish the activity and noa for a last report |
+| 12 | tamar | that message | Finishes the activity |
+| 12 | noa | that message | Sends the last report and walks into a dead zone: network off for 5 minutes |
+| 13 | command | noa's last report arrived and tamar left | 1 minute later ends the mission (located) while noa is offline; checks it is read-only, the timeline tells the whole story, history opens it |
+| 13 | noa | network back | Does the phone make clear that the mission ended? Tries SOS and messages |
+| 13 | tamar | after finishing the activity | What does the phone still show, also once the mission ended? |
 
 ## Final report, in Hebrew
-Your own `results/<you>/report.md`: the device; a table of the phases with PASS / FAIL / BLOCKED / SKIPPED, what you
-did, what you saw and the delay; then the findings, most severe first (screenshot, steps, actual, expected, severity),
-including anything uncomfortable, overlapping, cut or badly written on your screens. And `results/<you>/findings.json`:
+Your own `results/<you>/report.md`: the device; a table of your steps with PASS / FAIL / BLOCKED / SKIPPED, the cue, the
+time you noticed it and how, what you did and what you saw; a short verdict on how clear the operation was to follow;
+then the findings, most severe first (screenshot, steps, actual, expected, severity), including anything uncomfortable,
+overlapping, cut or badly written on your screens. And `results/<you>/findings.json`:
 `{"score": 7, "issues": [{"title": "...", "severity": "major", "screen": "SOS", "screens": ["12"]}]}`
