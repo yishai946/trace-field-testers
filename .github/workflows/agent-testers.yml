@@ -51,8 +51,8 @@ on:
         description: Branch, tag or full SHA of the app repo (empty = default branch)
         default: ""
       brief:
-        description: Agent brief file
-        default: briefs/field.md
+        description: "all = the scenario and the UI/UX hunt in one run; or one brief file (briefs/field.md, briefs/ui-field.md)"
+        default: all
       bug_report:
         description: "Bug to reproduce instead of exploring: an issue (owner/repo#123 or its URL) or the steps as text. Agents follow it: read it first"
         default: ""
@@ -101,6 +101,7 @@ jobs:
       android: ${{ steps.m.outputs.android }}
       ios: ${{ steps.m.outputs.ios }}
       web: ${{ steps.m.outputs.web }}
+      command: ${{ steps.m.outputs.command }}
     steps:
       - uses: actions/checkout@v4
       - name: Check setup
@@ -119,7 +120,9 @@ jobs:
           I: ${{ inputs.ios_personas }}
           W: ${{ inputs.web_personas }}
           U: ${{ inputs.web_url }}
+          BRIEF: ${{ inputs.brief }}
         run: |
+          python3 scripts/command_matrix.py >> "$GITHUB_OUTPUT"
           { PERSONAS="$A" PLATFORM=android python3 scripts/matrix.py
             PERSONAS="$I" PLATFORM=ios python3 scripts/matrix.py
             PERSONAS="$W" PLATFORM=web python3 scripts/matrix.py; } >> "$GITHUB_OUTPUT"
@@ -367,7 +370,7 @@ jobs:
           LOCALE: ${{ matrix.locale }}
           GEO: ${{ matrix.geo }}
           APP_ID: ${{ inputs.app_id }}
-          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
+          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || matrix.brief }}
           MODEL: ${{ inputs.model }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
           LLM_API_KEY: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.LLM_API_KEY || '' }}
@@ -508,7 +511,7 @@ jobs:
           LOCALE: ${{ matrix.locale }}
           GEO: ${{ matrix.geo }}
           APP_ID: ${{ inputs.app_id }}
-          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
+          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || matrix.brief }}
           MODEL: ${{ inputs.model }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -530,8 +533,13 @@ jobs:
 
   command:
     if: inputs.android_personas != 'none'
-    needs: usage_start
+    needs: [plan, usage_start]
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1   # both Command testers fill their mission with the same simulated phones
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.command) }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
@@ -550,7 +558,8 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MODEL: ${{ inputs.model }}
-          BRIEF: ${{ inputs.brief }}
+          BRIEF: ${{ matrix.brief }}
+          NAME: ${{ matrix.name }}
           RECORD_VIDEO: ${{ inputs.record_video }}
           TRACE_API: https://api-production-fabb12e4.up.railway.app
           TRACE_ORIGIN: https://command-production-dd0e7fe2.up.railway.app
@@ -563,10 +572,10 @@ jobs:
         run: git checkout -- scripts results_public.pem
       - name: Encrypt results
         if: always()
-        run: bash scripts/encrypt_results.sh command
+        run: bash scripts/encrypt_results.sh "${{ matrix.name }}"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: results-command, path: results.enc/, retention-days: 14 }
+        with: { name: "results-${{ matrix.name }}", path: results.enc/, retention-days: 14 }
 
   web:
     needs: plan
@@ -620,7 +629,7 @@ jobs:
           LOCALE: ${{ matrix.locale }}
           GEO: ${{ matrix.geo }}
           WEB_URL: ${{ inputs.web_url }}
-          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
+          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || matrix.brief }}
           MODEL: ${{ inputs.model }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}

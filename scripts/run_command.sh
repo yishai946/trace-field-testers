@@ -25,4 +25,5 @@ claude -p "Read $BRIEF_FILE, then do the mission until the final report.$VIDEO" 
   > results/agent-output.json 2> results/agent-errors.txt
 CODE=$?
 python3 scripts/agent_status.py results/agent-output.json results/agent-errors.txt command || true
+if [ "${NAME:-command}" != command ]; then mv results/command "results/$NAME"; fi
 echo "Agent finished (exit $CODE)"

@@ -20,6 +20,9 @@ if missing:
 other = [p for p in wanted if personas[p].get("platform", platform) != platform]
 if other:  # its device settings would be silently replaced by defaults
     raise SystemExit(f"Not {platform} personas: {other}. Put them in the other platform's list.")
+brief = os.environ.get("BRIEF") or "briefs/field.md"
+if brief == "all":   # flow and UI hunt side by side: each phone persona brings its "-ui" twin
+    wanted = list(dict.fromkeys(wanted + [f"{p}-ui" for p in wanted if f"{p}-ui" in personas]))
 rows = []
 for pid in wanted:
     p = personas[pid]
@@ -60,5 +63,6 @@ for pid in wanted:
         row.update({"profile": d.get("profile", "pixel_6"), "api": d.get("android_api", 34),
                     "font_scale": str(d.get("font_scale", 1.0)), "device": d.get("name", "Pixel 6, Android 14"),
                     "network": network})
+    row["brief"] = brief if brief != "all" else "briefs/ui-field.md" if pid.endswith("-ui") else "briefs/field.md"
     rows.append(row)
 print(f"{platform}=" + json.dumps(rows, ensure_ascii=False))

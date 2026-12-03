@@ -20,7 +20,7 @@ def duration(path):
 
 def screens(run):
     found = []
-    for folder in sorted(run.glob("*/results/*/video"), key=lambda p: (p.parent.name != "command", p.parent.name)):
+    for folder in sorted(run.glob("*/results/*/video"), key=lambda p: (not p.parent.name.startswith("command"), p.parent.name)):
         parts = [p for p in sorted(folder.iterdir())
                  if p.suffix in (".mp4", ".webm") and not p.name.startswith("._") and duration(p) > 0]
         if parts:
@@ -52,6 +52,12 @@ def command(found, target):
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-movflags", "+faststart", str(target)]
 
 
+def groups(found):
+    """The scenario testers and the UI hunters ("-ui") each get their own video."""
+    split = [("", [f for f in found if not f[0].endswith("-ui")]), ("-ui", [f for f in found if f[0].endswith("-ui")])]
+    return [(suffix, group) for suffix, group in split if group]
+
+
 def main(argv):
     if len(argv) != 1:
         sys.exit(__doc__)
@@ -59,9 +65,10 @@ def main(argv):
     found = screens(run)
     if not found:
         sys.exit("no recordings in this run (run with record_video=true)")
-    target = run / "all-screens.mp4"
-    subprocess.run(command(found, target), check=True)
-    print(f"{target}: {', '.join(name for name, _, _ in found)}")
+    for suffix, group in groups(found):
+        target = run / f"all-screens{suffix}.mp4"
+        subprocess.run(command(group, target), check=True)
+        print(f"{target}: {', '.join(name for name, _, _ in group)}")
     if any(start is None for _, _, start in found):
         print("some recordings have no start time: they are lined up from the beginning")
 

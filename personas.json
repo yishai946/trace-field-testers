@@ -54,5 +54,61 @@
       "text_size": "large",
       "theme": "light"
     }
+  },
+  {
+    "id": "noa-ui",
+    "platform": "android",
+    "phone": "0500000004",
+    "profile": "Volunteer searcher, 27, comfortable with phones, reads Hebrew.",
+    "goal": "Hunt UI and UX problems on every screen.",
+    "locale": "he-IL",
+    "geo": [
+      31.776,
+      35.128
+    ],
+    "device": {
+      "name": "Pixel 7, Android 14",
+      "profile": "pixel_7",
+      "android_api": 34,
+      "font_scale": 1.0,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "avi-ui",
+    "platform": "android",
+    "phone": "0500000005",
+    "profile": "Volunteer searcher, 61, uses large text, night search in dark mode.",
+    "goal": "Hunt UI and UX problems on every screen.",
+    "locale": "he-IL",
+    "geo": [
+      31.776,
+      35.128
+    ],
+    "device": {
+      "name": "Small phone, Android 11",
+      "profile": "Nexus 5",
+      "android_api": 30,
+      "font_scale": 1.3,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "tamar-ui",
+    "platform": "ios",
+    "phone": "0500000006",
+    "profile": "Volunteer searcher, 35, uses an iPhone, reads Hebrew.",
+    "goal": "Hunt UI and UX problems on every screen.",
+    "locale": "he-IL",
+    "geo": [
+      31.776,
+      35.128
+    ],
+    "device": {
+      "simulator": "iPhone 17",
+      "ios": 26,
+      "text_size": "large",
+      "theme": "light"
+    }
   }
 ]
