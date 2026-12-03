@@ -2,14 +2,16 @@
 
 Usage: python3 scripts/combine_video.py <collected run dir>     # writes <run dir>/all-screens.mp4
 
-Left to right: Command, then the phones by name. Each tester runs its own mission, so the picture shows what happened at
-the same time, not one shared operation. A screen is black before its recording starts and keeps its last frame after.
+Left to right: Command, then the phones by name, each with its name on top. The same moment is shown on every screen. A
+screen is black before its recording starts and keeps its last frame after.
 """
 import subprocess
 import sys
 from pathlib import Path
 
 HEIGHT, FPS = 900, 10
+FONTS = ["C:/Windows/Fonts/arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
 
 
 def duration(path):
@@ -29,22 +31,42 @@ def screens(run):
     return found
 
 
+def spans(parts):
+    """Seconds each part covers. A screen recorder writes only changes, so a chunk of a still screen is shorter than
+    the time it covered: where the next chunk's start is known, the last frame is held until then."""
+    starts = [p.with_suffix(".start") for p in parts]
+    clock = [int(s.read_text()) if s.exists() else None for s in starts]
+    return [after - at if at and after else duration(part)
+            for part, at, after in zip(parts, clock, clock[1:] + [None])]
+
+
+def label(name):
+    font = next((f for f in FONTS if Path(f).exists()), None)
+    if not font:
+        return ""
+    escaped = font.replace(":", "\\:")
+    return (f",pad=iw:ih+44:0:44,drawtext=fontfile='{escaped}':text='{name}':fontsize=28:fontcolor=white"
+            ":x=(w-tw)/2:y=8")
+
+
 def command(found, target):
     starts = [s for _, _, s in found if s]
     first = min(starts) if starts else 0
     inputs, chains, lengths, index = [], [], [], 0
     for name, parts, start in found:
         offset = start - first if start else 0
-        lengths.append(offset + sum(duration(p) for p in parts))
+        covered = spans(parts)
+        lengths.append(offset + sum(covered))
         labels = []
-        for part in parts:
+        for part, span in zip(parts, covered):
             inputs += ["-i", str(part)]
-            chains.append(f"[{index}:v]scale=-2:{HEIGHT},fps={FPS},setsar=1,format=yuv420p[p{index}]")
+            chains.append(f"[{index}:v]scale=-2:{HEIGHT},fps={FPS},setsar=1,format=yuv420p,"
+                          f"tpad=stop_mode=clone:stop_duration={span},trim=duration={span},setpts=PTS-STARTPTS[p{index}]")
             labels.append(f"[p{index}]")
             index += 1
         n = len(chains)
         chains.append(f"{''.join(labels)}concat=n={len(parts)}:v=1[c{n}]")
-        chains.append(f"[c{n}]tpad=start_duration={offset}:stop_mode=clone:stop_duration=36000[s_{name}]")
+        chains.append(f"[c{n}]tpad=start_duration={offset}:stop_mode=clone:stop_duration=36000{label(name)}[s_{name}]")
     joined = "".join(f"[s_{name}]" for name, _, _ in found)
     stack = f"hstack=inputs={len(found)}," if len(found) > 1 else ""
     chains.append(f"{joined}{stack}trim=duration={max(lengths):.1f}[out]")

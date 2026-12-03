@@ -5,10 +5,14 @@ searchers `noa` (Android, Pixel 7), `avi` (Android, small phone, large text) and
 only link between you: you learn what the others did from your own screen.
 
 ## How you stay in step
-- The commander announces every phase with a mission message to everyone, starting with `PHASE <n>`. Searchers wait for
-  it on their phone (Messages), then act.
-- Waiting: `sleep 20`, look again. Searchers wait for a phase up to **8 minutes**, the commander waits for the
-  searchers' actions up to **4 minutes**. When time is up, record a finding (what you waited for, since when), and go on.
+- The commander announces every phase with a mission message to everyone, starting with `PHASE <n>`. That message is
+  also under test: it should reach the phones inside the app (there are no push notifications).
+- Searchers do not depend on the phone to know when to go on: `python3 scripts/live.py phase <n>` asks the server (it
+  works while your phone is offline or before you joined) and says how long ago it was sent. Then look at the phone:
+  did the app show it by itself (badge, list), and after how long? Sent but not on the phone within 1 minute, while
+  online and joined, is a finding.
+- Waiting: run it again, or `sleep 20` and look again. Searchers wait for a phase up to **8 minutes**, the commander
+  waits for the searchers' actions up to **4 minutes**. When time is up, record a finding (what you waited for, since when), and go on.
   Never stop the mission because one tester is missing.
 - Every time you see something the others caused (a join, a message, a report, SOS, a status), write down the time on
   your screen and how long it took. Something that needs a reload or a tab switch to appear is a finding.

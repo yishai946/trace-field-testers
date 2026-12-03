@@ -2,6 +2,7 @@
 
 Usage: python3 scripts/live.py name        the mission name the commander must give it
        python3 scripts/live.py wait        waits up to 90 s for it; prints the join code and a GPS point in each polygon
+       python3 scripts/live.py phase <n>   waits up to 90 s until the commander announced phase n
        python3 scripts/live.py fallback    commander only: adds the missing polygons through the API (drawing failed)
        python3 scripts/live.py check       self-test
 Env: TRACE_API, TRACE_ORIGIN, COMMANDER_EMAIL, COMMANDER_PASSWORD, GITHUB_RUN_ID.
@@ -9,9 +10,11 @@ It also saves the mission for `bash scripts/commander.sh verify ...`.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 STATE = Path(__file__).resolve().parent.parent / ".trace" / "qa-runs" / "commander.json"
@@ -52,6 +55,22 @@ def polygons(token, mission):
     return call(f"/missions/{mission['id']}/polygons", token)[1]
 
 
+def announced(messages, number):
+    """The earliest message announcing phase `number` or a later one."""
+    found = [m for m in messages
+             if (match := re.match(r"\s*PHASE\s*(\d+)", m["body"], re.I)) and int(match[1]) >= number]
+    return min(found, key=lambda m: m["sentAt"], default=None)
+
+
+def wait_for(look, seconds=90):
+    deadline = time.time() + seconds
+    found = look()
+    while found is None and time.time() < deadline:
+        time.sleep(5)
+        found = look()
+    return found
+
+
 def show(token, mission):
     found = polygons(token, mission)
     print(f"MISSION {mission['name']} ({mission['status']})\nJOIN CODE: {mission['joinCode']}")
@@ -72,14 +91,25 @@ def main(argv):
         print(mission_name())
     elif command == "check":
         assert inside([[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]) == (1, 1)
+        sent = [{"body": "PHASE 12 go", "sentAt": "b"}, {"body": "phase2", "sentAt": "a"}, {"body": "see PHASE 20", "sentAt": "0"}]
+        assert announced(sent, 2)["sentAt"] == "a" and announced(sent, 3)["sentAt"] == "b" and announced(sent, 13) is None
         print("ok")
+    elif command == "phase" and len(argv) == 2:
+        number, token = int(argv[1]), sign_in()
+
+        def look():
+            mission = find(token)
+            return mission and announced(call(f"/missions/{mission['id']}/messages", token)[1], number)
+
+        message = wait_for(look)
+        if message is None:
+            sys.exit(f"phase {number} is not announced yet: run it again")
+        sent = datetime.fromisoformat(message["sentAt"].replace("Z", "+00:00"))
+        age = int((datetime.now(timezone.utc) - sent).total_seconds())
+        print(f"\"{message['body']}\" was sent {age} s ago ({sent:%H:%M:%S} UTC). Go; check that your phone shows it.")
     elif command in ("wait", "fallback"):
         token = sign_in()
-        deadline = time.time() + 90
-        mission = find(token)
-        while mission is None and command == "wait" and time.time() < deadline:
-            time.sleep(10)
-            mission = find(token)
+        mission = wait_for(lambda: find(token), 90 if command == "wait" else 0)
         if mission is None:
             sys.exit("the live mission is not there yet: run wait again")
         if command == "fallback":

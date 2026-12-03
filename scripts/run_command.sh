@@ -17,6 +17,9 @@ if [ "${RECORD_VIDEO:-false}" = true ]; then
   RECORDING=",\"--config\",\"$RUNNER_TEMP/browser.json\""
   VIDEO=" The browser is being recorded: after the last screenshot call browser_close (the video is saved only then), then write the report."
   date +%s > results/command/video/start.txt
+  # The recording starts with the browser, not with the agent: note when Chrome appears
+  ( for _ in $(seq 1 600); do pgrep -f -- --remote-debugging-pipe >/dev/null && { date +%s > results/command/video/start.txt; break; }; sleep 1; done ) &
+  WATCH=$!
 fi
 cat > "$RUNNER_TEMP/mcp.json" <<JSON
 {"mcpServers":{"playwright":{"command":"playwright-mcp","args":["--headless","--isolated","--browser","chrome","--viewport-size","1440x900","--caps","vision","--output-dir","$PWD/results/command"$RECORDING]}}}
@@ -27,6 +30,7 @@ claude -p "Read $BRIEF_FILE, then do the mission until the final report.$VIDEO" 
   --allowedTools "mcp__playwright,Bash(bash scripts/commander.sh:*),Bash(python3 scripts/live.py:*),Bash(bash scripts/simulate.sh:*),Bash(sleep:*),Bash(ls:*),Read(briefs/**),Read(results/**),Write(./results/**),Edit(./results/**)" \
   > results/agent-output.json 2> results/agent-errors.txt
 CODE=$?
+[ -n "${WATCH:-}" ] && kill "$WATCH" 2>/dev/null
 python3 scripts/agent_status.py results/agent-output.json results/agent-errors.txt command || true
 if [ "${NAME:-command}" != command ]; then mv results/command "results/$NAME"; fi
 echo "Agent finished (exit $CODE)"

@@ -86,6 +86,7 @@ if [ "${RECORD_VIDEO:-false}" = true ]; then
   ( i=0; opt="--size ${RW}x${RH}"
     while [ ! -f /tmp/stop-rec ] && [ $i -lt 40 ]; do
       i=$((i + 1)); t0=$(date +%s)
+      echo "$t0" > "results/$PERSONA/video/rec_$(printf %02d $i).start"
       adb shell screenrecord $opt --bit-rate 4000000 --time-limit 180 "/data/local/tmp/rec_$(printf %02d $i).mp4"   # out of the shared storage: the app's gallery would show it
       [ $(($(date +%s) - t0)) -lt 3 ] && opt=""   # size refused: native size
     done ) &
