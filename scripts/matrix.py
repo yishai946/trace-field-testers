@@ -21,6 +21,8 @@ other = [p for p in wanted if personas[p].get("platform", platform) != platform]
 if other:  # its device settings would be silently replaced by defaults
     raise SystemExit(f"Not {platform} personas: {other}. Put them in the other platform's list.")
 brief = os.environ.get("BRIEF") or "briefs/field.md"
+if brief == "live":   # one shared mission: each phone persona once
+    brief = "briefs/live-field.md"
 if brief == "all":   # flow and UI hunt side by side: each phone persona brings its "-ui" twin
     wanted = list(dict.fromkeys(wanted + [f"{p}-ui" for p in wanted if f"{p}-ui" in personas]))
 rows = []

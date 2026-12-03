@@ -51,8 +51,8 @@ on:
         description: Branch, tag or full SHA of the app repo (empty = default branch)
         default: ""
       brief:
-        description: "all = the scenario and the UI/UX hunt in one run; or one brief file (briefs/field.md, briefs/ui-field.md)"
-        default: all
+        description: "live = one shared mission, a commander and three searchers; all = separate scenario and UI/UX testers; or one brief file"
+        default: live
       bug_report:
         description: "Bug to reproduce instead of exploring: an issue (owner/repo#123 or its URL) or the steps as text. Agents follow it: read it first"
         default: ""
@@ -532,8 +532,8 @@ jobs:
         with: { name: "results-${{ matrix.persona }}", path: results.enc/, retention-days: 14 }
 
   command:
-    if: inputs.android_personas != 'none'
-    needs: [plan, usage_start]
+    if: ${{ !cancelled() && inputs.android_personas != 'none' && needs.plan.result == 'success' && needs.build-android.result != 'failure' && needs.build-ios.result != 'failure' }}
+    needs: [plan, usage_start, build-android, build-ios]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
