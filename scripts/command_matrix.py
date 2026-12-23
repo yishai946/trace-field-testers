@@ -10,14 +10,14 @@ SIZES = {"phone": "390x844", "tablet": "820x1180", "laptop": "1280x720", "deskto
 
 
 def sized(brief):
-    """The UI hunt once per window size: a size name in a comma-separated COMMAND_SIZES, or all of them."""
-    wanted = [s.strip() for s in os.environ.get("COMMAND_SIZES", "").split(",") if s.strip()]
+    """The UI hunt once per window size: BRIEF is sizes:<names, comma-separated> or sizes:all."""
+    wanted = [s.strip() for s in os.environ.get("BRIEF", "")[len("sizes:"):].split(",") if s.strip()]
     names = list(SIZES) if wanted == ["all"] else wanted
     return [dict(HUNT, name=f"command-ui-{n}", brief=brief, viewport=SIZES[n]) for n in names]
 
 
 def rows(brief):
-    if os.environ.get("COMMAND_SIZES"):
+    if (os.environ.get("BRIEF") or "").startswith("sizes:"):
         return sized("briefs/ui-command.md")
     if brief == "live":
         return [{"name": "command", "brief": "briefs/live-command.md"}]
