@@ -50,6 +50,9 @@ on:
       ref:
         description: Branch, tag or full SHA of the app repo (empty = default branch)
         default: ""
+      command_sizes:
+        description: "Command UI hunt once per window size: phone, tablet, laptop, desktop (comma-separated) or all. Empty = the usual Command testers. With android_personas none, only Command runs"
+        default: ""
       brief:
         description: "live = one shared mission, a commander and three searchers; all = separate scenario and UI/UX testers; or one brief file"
         default: live
@@ -121,6 +124,7 @@ jobs:
           W: ${{ inputs.web_personas }}
           U: ${{ inputs.web_url }}
           BRIEF: ${{ inputs.brief }}
+          COMMAND_SIZES: ${{ inputs.command_sizes }}
         run: |
           python3 scripts/command_matrix.py >> "$GITHUB_OUTPUT"
           { PERSONAS="$A" PLATFORM=android python3 scripts/matrix.py
@@ -598,7 +602,7 @@ jobs:
         with: { name: "results-${{ matrix.persona }}", path: results.enc/, retention-days: 14 }
 
   command:
-    if: ${{ !cancelled() && inputs.android_personas != 'none' && needs.plan.result == 'success' && needs.build-android.result != 'failure' && needs.build-ios.result != 'failure' }}
+    if: ${{ !cancelled() && (inputs.android_personas != 'none' || inputs.command_sizes != '') && needs.plan.result == 'success' && needs.build-android.result != 'failure' && needs.build-ios.result != 'failure' }}
     needs: [plan, usage_start, build-android, build-ios]
     runs-on: ubuntu-latest
     strategy:
@@ -626,6 +630,7 @@ jobs:
           MODEL: ${{ inputs.model }}
           BRIEF: ${{ matrix.brief }}
           NAME: ${{ matrix.name }}
+          VIEWPORT: ${{ matrix.viewport }}
           RECORD_VIDEO: ${{ inputs.record_video }}
           TRACE_API: https://api-production-fabb12e4.up.railway.app
           TRACE_ORIGIN: https://command-production-dd0e7fe2.up.railway.app

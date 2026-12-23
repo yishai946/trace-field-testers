@@ -110,5 +110,116 @@
       "text_size": "large",
       "theme": "light"
     }
+  },
+  {
+    "id": "tablet-ui",
+    "platform": "android",
+    "phone": "0500000007",
+    "profile": "Volunteer searcher on a tablet, reads Hebrew.",
+    "goal": "Hunt UI and UX problems on every screen.",
+    "locale": "he-IL",
+    "geo": [
+      31.776,
+      35.128
+    ],
+    "device": {
+      "name": "Pixel Tablet, Android 14",
+      "profile": "pixel_tablet",
+      "android_api": 34,
+      "font_scale": 1.0,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "big-ui",
+    "platform": "android",
+    "phone": "0500000008",
+    "profile": "Volunteer searcher, large phone, newest Android, dark mode.",
+    "goal": "Hunt UI and UX problems on every screen.",
+    "locale": "he-IL",
+    "geo": [
+      31.776,
+      35.128
+    ],
+    "device": {
+      "name": "Pixel 8 Pro, Android 15",
+      "profile": "pixel_8_pro",
+      "android_api": 35,
+      "font_scale": 1.15,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "old-ui",
+    "platform": "android",
+    "phone": "0500000009",
+    "profile": "Volunteer searcher on an old Android phone, largest text.",
+    "goal": "Hunt UI and UX problems on every screen.",
+    "locale": "he-IL",
+    "geo": [
+      31.776,
+      35.128
+    ],
+    "device": {
+      "name": "Pixel 2, Android 8",
+      "profile": "pixel_2",
+      "android_api": 26,
+      "font_scale": 1.5,
+      "theme": "light"
+    }
+  },
+  {
+    "id": "max-ui",
+    "platform": "ios",
+    "phone": "0500000010",
+    "profile": "Volunteer searcher, 44, large iPhone, dark mode.",
+    "goal": "Hunt UI and UX problems on every screen.",
+    "locale": "he-IL",
+    "geo": [
+      31.776,
+      35.128
+    ],
+    "device": {
+      "simulator": "iPhone 17 Pro Max",
+      "ios": 26,
+      "text_size": "large",
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "ipad-ui",
+    "platform": "ios",
+    "phone": "0500000001",
+    "profile": "Volunteer searcher on an iPad, reads Hebrew.",
+    "goal": "Hunt UI and UX problems on every screen.",
+    "locale": "he-IL",
+    "geo": [
+      31.776,
+      35.128
+    ],
+    "device": {
+      "simulator": "iPad Air 11-inch (M3)",
+      "ios": 26,
+      "text_size": "medium",
+      "theme": "light"
+    }
+  },
+  {
+    "id": "small-ui",
+    "platform": "ios",
+    "phone": "0500000002",
+    "profile": "Volunteer searcher on a small iPhone, extra large text.",
+    "goal": "Hunt UI and UX problems on every screen.",
+    "locale": "he-IL",
+    "geo": [
+      31.776,
+      35.128
+    ],
+    "device": {
+      "simulator": "iPhone 16e",
+      "ios": 26,
+      "text_size": "extra-large",
+      "theme": "light"
+    }
   }
 ]
