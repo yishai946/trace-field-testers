@@ -45,3 +45,4 @@ A usage limit can stop you at any moment, and a report written only at the end i
 ## Also note
 - Accessibility labels (what a screen reader would say) that are in English or missing.
 - A screenshot of the home screen in each state you reach: ready, searching, paused. Name them in the report.
+- Look specifically at two things and say what you saw for each: (1) on the messages screen, does the "הודעה חדשה" badge float over the title? (2) on the notifications list, does the list scroll underneath the gesture bar at the bottom of the screen?
