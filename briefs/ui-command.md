@@ -33,3 +33,6 @@ Budget: about 300 actions. Report every finding, small ones too; one problem on 
    עקביות / נגישות / מצב חסר), what is wrong, how it should be, severity major / minor / cosmetic.
 2. `results/command/findings.json`:
    `{"score": 7, "issues": [{"title": "...", "severity": "minor", "screen": "Map", "screens": ["05"]}]}`
+
+## Save as you go
+A usage limit can stop you at any moment, and a report written only at the end is then lost. After every 10 screens or so, write what you have found so far to the report files (rewrite them in full each time), and write them once more at the end.
