@@ -54,6 +54,7 @@ jobs:
         working-directory: .trace
         env:
           EXPO_PUBLIC_API_URL: http://localhost:3001
+          EAS_BUILD_PROFILE: development
           EXPO_PUBLIC_MAPTILER_API_KEY: ${{ secrets.MAPTILER_KEY }}
         run: |
           # Screenshot build only: a release build takes https alone (#900), and this one talks to the runner.
@@ -64,7 +65,7 @@ jobs:
           cd android
           ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 > "$RUNNER_TEMP/gradle.log" 2>&1 || { tail -60 "$RUNNER_TEMP/gradle.log"; exit 1; }
           cp app/build/outputs/apk/release/*.apk "$GITHUB_WORKSPACE/app.apk"
-          git -C "$GITHUB_WORKSPACE/.trace" checkout -- apps/field/src
+          git -C "$GITHUB_WORKSPACE/.trace" checkout -- apps/field
       - run: pip install -q pillow
       - name: Enable KVM
         run: |
