@@ -41,10 +41,19 @@ def nodes():
             label = " ".join(((n.get("content-desc") or "") or (n.get("text") or "")).split())
             label = re.sub(r"[\u2066-\u2069\u200e\u200f]", "", label)
             if len(b) == 4 and b[2] > b[0] and b[3] > b[1]:
-                out.append({"label": label, "text": n.get("text") or "", "cls": n.get("class", ""), "b": b,
+                out.append({"rid": n.get("resource-id", ""), "label": label, "text": n.get("text") or "", "cls": n.get("class", ""), "b": b,
                             "click": n.get("clickable") == "true", "enabled": n.get("enabled") == "true"})
+        # The system's permission dialogs (in the device's language) block every screen: keep a picture and allow.
+        allow = [n for n in out if re.search(r"permission_allow(_foreground_only|_always)?_button$", n["rid"])]
+        if allow:
+            global dialog_count
+            dialog_count += 1
+            grab(OUT / f"sys-{dialog_count:02d}.png")
+            x, y = center(allow[0]); sh(f"input tap {x} {y}"); time.sleep(1.5); continue
         return out
     return []
+
+dialog_count = 0
 
 def find(labels, all_nodes=None):
     ns = all_nodes if all_nodes is not None else nodes()
