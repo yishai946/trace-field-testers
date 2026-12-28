@@ -89,6 +89,10 @@ def type_into(index, text):
     f = fields()[index]; x, y = center(f); sh(f"input tap {x} {y}"); time.sleep(1)
     sh(f"input text '{text.replace(' ', '%s')}'"); time.sleep(1)
 
+def type_code(text):
+    n = wait("קוד אימות"); x, y = center(n); sh(f"input tap {x} {y}"); time.sleep(1)
+    sh(f"input text {text}"); time.sleep(1)
+
 def grab(path):
     png = adb("exec-out", "screencap", "-p", raw=True)
     png = png[png.find(b"\x89PNG"):]
@@ -179,8 +183,9 @@ def signin():
     type_into(0, "123"); tap("שליחת קוד"); shot("03-phone-error", both=False)
     for _ in range(3): sh("input keyevent 67")
     type_into(0, PHONE); tap("שליחת קוד"); wait("אמת והמשך"); shot("04-code")
-    type_into(0, "000000"); time.sleep(3); shot("05-code-wrong", both=False)
-    type_into(0, OTP); time.sleep(4)
+    type_code("000000"); time.sleep(3); shot("05-code-wrong", both=False)
+    type_code(OTP); time.sleep(4)
+    if has("אמת והמשך"): tap("אמת והמשך"); time.sleep(4)
 
 def name():
     wait("שמור והמשך"); shot("06-name")
