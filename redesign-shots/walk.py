@@ -90,7 +90,8 @@ def type_into(index, text):
     sh(f"input text '{text.replace(' ', '%s')}'"); time.sleep(1)
 
 def type_code(text):
-    n = wait("קוד אימות"); x, y = center(n); sh(f"input tap {x} {y}"); time.sleep(1)
+    # The code field is a transparent input over the boxes, so uiautomator sees only its caption: tap the boxes under it.
+    n = wait("קוד אימות"); x, y = center(n); sh(f"input tap {x} {n['b'][3] + 100}"); time.sleep(1.5)
     sh(f"input text {text}"); time.sleep(1)
 
 def grab(path):
