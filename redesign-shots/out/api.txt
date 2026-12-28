@@ -1,7 +1,19 @@
 $ tsx --import ./src/monitoring/instrument.ts src/server.ts
-{"level":40,"time":1798494730065,"phones":1,"msg":"Test phones are on: they sign in with a fixed code (TEST_PHONES)"}
-{"level":30,"time":1798494730298,"msg":"Server listening at http://127.0.0.1:3001"}
-{"level":30,"time":1798494730298,"msg":"Server listening at http://10.0.135.134:3001"}
-{"level":30,"time":1798494730298,"msg":"Server listening at http://172.18.0.1:3001"}
-{"level":40,"time":1798494730311,"missionId":"9cdad845-8ff9-4532-be25-6fce4d5dc128","msg":"A mission has no terrain: asking for it"}
-{"level":40,"time":1798494731689,"reqId":"req-1","req":{"method":"GET","url":"/"},"statusCode":404,"responseTime":3,"msg":"request completed"}
+{"level":40,"time":1798495194238,"phones":1,"msg":"Test phones are on: they sign in with a fixed code (TEST_PHONES)"}
+{"level":30,"time":1798495194452,"msg":"Server listening at http://127.0.0.1:3001"}
+{"level":30,"time":1798495194452,"msg":"Server listening at http://10.1.0.190:3001"}
+{"level":30,"time":1798495194452,"msg":"Server listening at http://172.18.0.1:3001"}
+{"level":40,"time":1798495194467,"missionId":"dd67daa7-a467-4c31-b975-22d118399ee6","msg":"A mission has no terrain: asking for it"}
+{"level":40,"time":1798495196119,"reqId":"req-1","req":{"method":"GET","url":"/"},"statusCode":404,"responseTime":2,"msg":"request completed"}
+{"level":30,"time":1798496115699,"reqId":"req-2","req":{"method":"POST","url":"/api/auth/phone-number/send-otp"},"statusCode":200,"responseTime":39,"msg":"request completed"}
+{"level":30,"time":1798496279184,"reqId":"req-3","req":{"method":"POST","url":"/api/auth/sign-in/email"},"statusCode":200,"responseTime":81,"msg":"request completed"}
+{"level":30,"time":1798496387669,"reqId":"req-4","req":{"method":"POST","url":"/api/auth/sign-in/email"},"statusCode":200,"responseTime":74,"msg":"request completed"}
+{"level":40,"time":1798496387681,"reqId":"req-5","req":{"method":"POST","url":"/api/missions/dd67daa7-a467-4c31-b975-22d118399ee6/polygons/f72282e8-86d3-4b45-9c73-9d7cf6972836/scan-routes/proposal"},"statusCode":409,"responseTime":11,"msg":"request completed"}
+{"level":30,"time":1798496492601,"reqId":"req-6","req":{"method":"POST","url":"/api/auth/sign-in/email"},"statusCode":200,"responseTime":75,"msg":"request completed"}
+{"level":30,"time":1798496492625,"reqId":"req-7","req":{"method":"POST","url":"/api/missions/dd67daa7-a467-4c31-b975-22d118399ee6/messages"},"statusCode":201,"responseTime":15,"msg":"request completed"}
+{"level":30,"time":1798496507071,"reqId":"req-9","req":{"method":"POST","url":"/api/auth/sign-in/email"},"statusCode":200,"responseTime":66,"msg":"request completed"}
+{"level":30,"time":1798496507088,"reqId":"req-a","req":{"method":"POST","url":"/api/missions/dd67daa7-a467-4c31-b975-22d118399ee6/messages"},"statusCode":201,"responseTime":10,"msg":"request completed"}
+{"level":30,"time":1798496510865,"reqId":"req-c","req":{"method":"POST","url":"/api/auth/sign-in/email"},"statusCode":200,"responseTime":68,"msg":"request completed"}
+{"level":30,"time":1798496510883,"reqId":"req-d","req":{"method":"POST","url":"/api/missions/dd67daa7-a467-4c31-b975-22d118399ee6/messages"},"statusCode":201,"responseTime":10,"msg":"request completed"}
+{"level":30,"time":1798496734090,"reqId":"req-f","req":{"method":"POST","url":"/api/auth/sign-in/email"},"statusCode":200,"responseTime":61,"msg":"request completed"}
+{"level":40,"time":1798496734094,"reqId":"req-g","req":{"method":"DELETE","url":"/api/missions/dd67daa7-a467-4c31-b975-22d118399ee6/participants//assignment"},"statusCode":400,"responseTime":3,"msg":"request completed"}
