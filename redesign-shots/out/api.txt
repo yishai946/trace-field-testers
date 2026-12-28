@@ -1,0 +1,7 @@
+$ tsx --import ./src/monitoring/instrument.ts src/server.ts
+{"level":40,"time":1798494730065,"phones":1,"msg":"Test phones are on: they sign in with a fixed code (TEST_PHONES)"}
+{"level":30,"time":1798494730298,"msg":"Server listening at http://127.0.0.1:3001"}
+{"level":30,"time":1798494730298,"msg":"Server listening at http://10.0.135.134:3001"}
+{"level":30,"time":1798494730298,"msg":"Server listening at http://172.18.0.1:3001"}
+{"level":40,"time":1798494730311,"missionId":"9cdad845-8ff9-4532-be25-6fce4d5dc128","msg":"A mission has no terrain: asking for it"}
+{"level":40,"time":1798494731689,"reqId":"req-1","req":{"method":"GET","url":"/"},"statusCode":404,"responseTime":3,"msg":"request completed"}
