@@ -317,7 +317,8 @@ def offline():
     tap("שלח דיווח", scroll=False); time.sleep(6); shot("48-offline-report"); tap("חזרה למפה", scroll=False)
     time.sleep(3); shot("49-offline-pending")
     tap("SOS, פתח", scroll=False); time.sleep(2); hold().wait(); time.sleep(12); shot("50-sos-not-delivered")
-    tab("מפה"); shot("50b-map-sos-not-delivered", both=False)
+    tab("מפה"); shot("50b-map-sos-not-delivered")
+    tap("דיווח שטח", scroll=False); time.sleep(3); shot("50c-report-sos-not-delivered"); back(); time.sleep(2)
     adb("reverse", "tcp:3001", "tcp:3001"); sh("svc wifi enable; svc data enable"); time.sleep(20)
 
 def reconnect():
