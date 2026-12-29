@@ -75,7 +75,7 @@ def wait(*labels, t=20):
 
 def center(n): b = n["b"]; return (b[0]+b[2])//2, (b[1]+b[3])//2
 
-def tap(*labels, t=15, scroll=True):
+def tap(*labels, t=45, scroll=True):
     for i in range(6):
         try:
             n = wait(*labels, t=t if i == 0 else 2)
