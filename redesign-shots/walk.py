@@ -99,8 +99,8 @@ def type_into(index, text):
     sh(f"input text '{text.replace(' ', '%s')}'"); time.sleep(1)
 
 def type_code(text):
-    # The code field is a transparent input over the boxes, so uiautomator sees only its caption: tap the boxes under it.
-    n = wait("קוד אימות"); x, y = center(n); sh(f"input tap {x} {n['b'][3] + 100}"); time.sleep(1.5)
+    # uiautomator does not list the transparent code field: tap the boxes, under the "change" link.
+    n = wait("שינוי מספר", "שינוי"); sh(f"input tap 540 {n['b'][3] + 130}"); time.sleep(1.5)
     sh(f"input text {text}"); time.sleep(1)
 
 def grab(path):
@@ -205,7 +205,7 @@ def signin():
     type_into(0, "123"); hide_kb(); tap("שליחת קוד"); shot("03-phone-error", both=False)
     x, y = center(fields()[0]); sh(f"input tap {x} {y}"); sh("input keyevent 123")
     for _ in range(5): sh("input keyevent 67")
-    type_into(0, PHONE); shot("03b-phone-keyboard", both=False); hide_kb(); tap("שליחת קוד"); wait("קוד אימות"); shot("04-code")
+    type_into(0, PHONE); shot("03b-phone-keyboard", both=False); hide_kb(); tap("שליחת קוד"); wait("הקלד את הקוד"); time.sleep(1); shot("04-code")
     type_code("000000"); time.sleep(4); shot("05-code-wrong", both=False)
     if not has("איך קוראים לך?"): sh("input keyevent 67 67 67 67 67 67"); type_code(OTP); time.sleep(5)
     if has("אמת והמשך"): tap("אמת והמשך"); time.sleep(4)
