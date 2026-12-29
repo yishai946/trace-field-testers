@@ -219,7 +219,8 @@ def join():
     back(); back()
     wait("אשר והצטרף")
     type_into(0, "ZZ999"); time.sleep(3); hide_kb(); shot("10-join-unknown", both=False)
-    for _ in range(7): sh("input keyevent 67")
+    f = fields()[0]; x, y = center(f); sh(f"input tap {x} {y}"); time.sleep(1)
+    sh("input keyevent 123"); sh("input keyevent " + " ".join(["67"] * 12)); sh("input keyevent " + " ".join(["112"] * 12))
     type_into(0, CODE.replace("-", "")); time.sleep(3); hide_kb(); shot("11-join-preview")
     tap("אשר והצטרף"); time.sleep(6); dialogs("joined")
 
