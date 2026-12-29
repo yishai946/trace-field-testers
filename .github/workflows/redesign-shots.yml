@@ -45,7 +45,7 @@ jobs:
           for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:3001 && break; sleep 2; done
       - id: apk
         uses: actions/cache@v4
-        with: { path: app.apk, key: "redesign-apk-v1-${{ steps.sha.outputs.sha }}" }
+        with: { path: app.apk, key: "redesign-apk-v2-${{ steps.sha.outputs.sha }}" }
       - if: steps.apk.outputs.cache-hit != 'true'
         uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
@@ -59,6 +59,8 @@ jobs:
         run: |
           # Screenshot build only: a release build takes https alone (#900), and this one talks to the runner.
           sed -i 's/if (isDev && protocol/if (protocol/' apps/field/src/api/baseUrl/index.ts
+          # Map tiles do not load on the runner, which leaves the offline download at 75% and search locked: skip the map pack.
+          sed -i 's/if (!mapLibre || !mapTilerKey || !apiBaseUrl) return;/return;/' apps/field/src/offline/mapPack/index.ts
           cd apps/field
           npx expo prebuild --platform android --no-install
           sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
