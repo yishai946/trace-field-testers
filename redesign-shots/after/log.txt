@@ -1,0 +1,126 @@
+--- setup
+--- splash
+--- signin
+shot 02-phone
+shot 03-phone-error
+shot 03b-phone-keyboard
+shot 04-code
+shot 05-code-wrong
+--- name
+shot 06-name
+--- join
+shot 07-join
+shot 08-mymissions-empty
+shot 09-profile
+shot 09-profile-2
+shot 10-join-unknown
+shot 11-join-preview
+--- waiting
+shot 12-waiting
+shot 12-waiting-2
+--- tabs_unassigned
+shot 13-person
+shot 13-person-2
+shot 14-reports-unassigned
+shot 15-messages-empty
+shot 16-more-unassigned
+--- permissions
+shot 17-waiting-granted
+shot 17-waiting-granted-2
+--- assign
+commander assign: 0 OK assign, mission is active
+$ tsx src/scripts/commander/index.ts assign 1 A
+
+shot 18-map-assigned
+shot 18b-map-ready
+shot 19-map-collapsed
+shot 19b-map-info
+--- searching
+shot 21-searching
+shot 21b-searching-collapsed
+--- route
+shot 22-route
+shot 22b-outside
+shot 22c-outside-card
+--- report
+shot 24-report-form
+shot 24-report-form-2
+shot 25-report-errors
+shot 26-report-filled
+shot 27-report-cancel
+shot 28-report-sent
+--- sighting
+shot 29-sighting
+shot 29-sighting-2
+shot 30-sighting-sent
+--- reports
+shot 31-reports
+shot 31-reports-2
+shot 33-report-edit
+shot 34-reports-map
+--- messages
+commander message: 0 OK message, mission is active
+$ tsx src/scripts/commander/index.ts message normal 'מים וציוד עזרה ראשונה מחכים בחניון העליון'
+
+shot 35-alert-message
+commander message: 0 OK message, mission is active
+$ tsx src/scripts/commander/index.ts message important 'לשים לב לבור פתוח ליד השביל המסומן' 1
+
+shot 35b-alert-important
+commander message: 0 OK message, mission is active
+$ tsx src/scripts/commander/index.ts message critical 'להפסיק חיפוש ליד הנחל, חשש לשיטפון. אשרו קבלה'
+
+shot 36-critical
+shot 37-messages
+shot 37-messages-2
+--- pause_search
+shot 39-paused
+shot 40-finish-search-confirm
+--- sos
+shot 41-sos
+shot 41-sos-2
+shot 43-sos-active
+shot 43-sos-active-2
+shot 44-map-sos-active
+shot 44b-tab-sos-active
+shot 44c-map-sos-actions
+shot 45-sos-close-confirm
+shot 46-sos-closed
+--- offline
+shot 47-offline-map
+shot 48-offline-report
+shot 49-offline-pending
+shot 50-sos-not-delivered
+shot 50b-map-sos-not-delivered
+--- reconnect
+--- mission_pause
+commander pause: 0 OK pause, mission is paused
+$ tsx src/scripts/commander/index.ts pause
+
+shot 51-mission-paused
+shot 51b-mission-paused-sheet
+commander resume: 0 OK resume, mission is active
+$ tsx src/scripts/commander/index.ts resume
+
+shot 52-mission-resumed
+--- unassign
+shot 52b-unassigned
+commander assign: 0 OK assign, mission is active
+$ tsx src/scripts/commander/index.ts assign 1 B
+
+shot 52c-moved
+--- more
+shot 53-more
+shot 53-more-2
+shot 54-finish-activity
+shot 54-finish-activity-2
+shot 55-ended
+shot 56-mymissions
+commander end: 0 OK end, mission is ended_located
+$ tsx src/scripts/commander/index.ts end
+
+shot 57-after-mission-end
+shot 58-mymissions-history
+shot 59-history-details
+shot 59-history-details-2
+done
