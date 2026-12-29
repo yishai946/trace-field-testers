@@ -23,7 +23,7 @@ jobs:
       DATABASE_URL: postgres://trace:trace@localhost:5433/trace
       TEST_PHONES: '+972500000009'
       TEST_OTP_CODE: '424242'
-      SHOTS: ${{ github.workspace }}/redesign-shots/out
+      SHOTS: ${{ github.workspace }}/redesign-shots/after
       TRACE_DIR: ${{ github.workspace }}/.trace
     steps:
       - uses: actions/checkout@v4
@@ -90,4 +90,4 @@ jobs:
           rm -rf .trace app.apk
           git config user.name yishai946
           git config user.email 126754476+yishai946@users.noreply.github.com
-          git add redesign-shots/out && git commit -qm "chore(redesign): screenshots from run ${{ github.run_id }}" && git pull --rebase -q && git push -q
+          git add redesign-shots/after && git commit -qm "chore(redesign): screenshots from run ${{ github.run_id }}" && git pull --rebase -q && git push -q

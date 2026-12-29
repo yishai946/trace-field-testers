@@ -187,14 +187,27 @@ def splash():
     sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1"); time.sleep(1.2); grab(OUT / "01-splash.png")
     time.sleep(10); restart(); time.sleep(4)
 
+def tab(label):
+    """A tab of the bar at the bottom: the same words also stand on the screens."""
+    hits = [n for n in nodes() if label in n["label"] and n["b"][1] > 2080]
+    if not hits: raise RuntimeError(f"no tab {label}")
+    hits.sort(key=lambda n: not n["click"]); x, y = center(hits[0]); sh(f"input tap {x} {y}"); time.sleep(2)
+
+def clear_alerts():
+    for _ in range(4):
+        if has("קראתי ומאשר"): tap("קראתי ומאשר", scroll=False)
+        elif has("סגור"): tap("סגור", scroll=False)
+        else: return
+
 def signin():
     wait("שליחת קוד", t=40)
     shot("02-phone")
-    type_into(0, "123"); tap("שליחת קוד"); shot("03-phone-error", both=False)
-    for _ in range(3): sh("input keyevent 67")
-    type_into(0, PHONE); tap("שליחת קוד"); wait("אמת והמשך"); shot("04-code")
-    type_code("000000"); time.sleep(3); shot("05-code-wrong", both=False)
-    type_code(OTP); time.sleep(4)
+    type_into(0, "123"); hide_kb(); tap("שליחת קוד"); shot("03-phone-error", both=False)
+    x, y = center(fields()[0]); sh(f"input tap {x} {y}"); sh("input keyevent 123")
+    for _ in range(5): sh("input keyevent 67")
+    type_into(0, PHONE); shot("03b-phone-keyboard", both=False); hide_kb(); tap("שליחת קוד"); wait("קוד אימות"); shot("04-code")
+    type_code("000000"); time.sleep(4); shot("05-code-wrong", both=False)
+    if not has("איך קוראים לך?"): sh("input keyevent 67 67 67 67 67 67"); type_code(OTP); time.sleep(5)
     if has("אמת והמשך"): tap("אמת והמשך"); time.sleep(4)
 
 def name():
@@ -202,135 +215,135 @@ def name():
     type_into(0, "Itay Test"); hide_kb(); tap("שמור והמשך"); time.sleep(3)
     psql(f"update searchers set name='איתי מזרחי' where phone='+972{PHONE[1:]}'")
     psql(f"update users set name='איתי מזרחי' where phone_number='+972{PHONE[1:]}'")
-
-def dialogs(tag):
-    """Screenshot and accept any system permission dialog."""
-    for i in range(4):
-        n = find(["While using the app", "בזמן שימוש באפליקציה", "Allow", "אישור", "התרה", "ONLY THIS TIME"])
-        if not n or not has("Allow", "Don’t allow", "Don't allow", "While using the app"): return
-        grab(OUT / f"sys-{tag}-{i}.png"); x, y = center(n); sh(f"input tap {x} {y}"); time.sleep(1.5)
+    psql("update users set phone_number='+972500000077' where email='commander@trace.local'")
 
 def join():
-    dialogs("start")
-    wait("אשר והצטרף", t=30); dialogs("join")
-    shot("07-join")
-    tap("המסעות שלי"); shot("08-mymissions-empty")
-    tap("הפרופיל שלי"); time.sleep(2); shot("09-profile"); pages("09-profile", 5)
-    back(); back()
-    wait("אשר והצטרף")
-    type_into(0, "ZZ999"); time.sleep(3); hide_kb(); shot("10-join-unknown", both=False)
-    f = fields()[0]; x, y = center(f); sh(f"input tap {x} {y}"); time.sleep(1)
+    wait("הצטרפות למסע", t=30); time.sleep(3); shot("07-join")
+    tap("המסעות שלי"); time.sleep(2); shot("08-mymissions-empty"); back()
+    tap("הפרופיל שלי"); time.sleep(2); shot("09-profile"); pages("09-profile", 5); back()
+    wait("הצטרפות למסע")
+    type_into(0, "ZZ999"); time.sleep(4); hide_kb(); shot("10-join-unknown", both=False)
+    x, y = center(fields()[0]); sh(f"input tap {x} {y}"); time.sleep(1)
     sh("input keyevent 123"); sh("input keyevent " + " ".join(["67"] * 12)); sh("input keyevent " + " ".join(["112"] * 12))
-    type_into(0, CODE.replace("-", "")); time.sleep(3); hide_kb(); shot("11-join-preview")
-    tap("אשר והצטרף"); time.sleep(6); dialogs("joined")
+    type_into(0, CODE.replace("-", "")); time.sleep(4); hide_kb(); shot("11-join-preview")
+    tap("הצטרף למסע"); time.sleep(6)
 
 def waiting():
-    wait("ממתין לשיבוץ", t=30); time.sleep(8)
-    shot("12-waiting"); pages("12-waiting", 4, both=True)
-    tap("פרטי נעדר מלאים"); time.sleep(3); shot("13-person"); back()
+    time.sleep(8); shot("12-waiting"); pages("12-waiting", 3, both=True)
 
 def tabs_unassigned():
-    tap("דיווחים", scroll=False); shot("14-reports-unassigned", both=False)
-    tap("הודעות", scroll=False); shot("15-messages-empty")
-    tap("עוד", scroll=False); shot("16-more-unassigned", both=False)
-    tap("מסע", scroll=False)
+    tab("הנעדר"); shot("13-person"); pages("13-person", 2)
+    tab("דיווחים"); shot("14-reports-unassigned", both=False)
+    tab("הודעות"); shot("15-messages-empty")
+    tab("עוד"); shot("16-more-unassigned", both=False)
+    tab("מפה")
 
 def permissions():
     for p in ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS", "CAMERA", "ACCESS_BACKGROUND_LOCATION"]:
         sh(f"pm grant {PKG} android.permission.{p}")
     sh("dumpsys deviceidle whitelist +" + PKG)
-    restart(); dialogs("perm"); time.sleep(8); shot("17-waiting-granted", both=False); pages("17-waiting-granted", 3)
+    restart(); time.sleep(8); shot("17-waiting-granted"); pages("17-waiting-granted", 2)
 
 def assign():
-    commander("assign", callsign(), "A"); time.sleep(10); dialogs("assign")
-    shot("18-map-assigned"); pages("18-map-assigned-sheet", 1)
-    tap("הקטן את החלונית", scroll=False); shot("19-map-collapsed")
+    commander("assign", callsign(), "A"); time.sleep(10); shot("18-map-assigned", both=False)
+    clear_alerts()
+    if has("הבנתי"): tap("הבנתי", scroll=False)
+    shot("18b-map-ready"); tap("הקטן את החלונית", "הקטן", scroll=False); shot("19-map-collapsed")
+    tap("הרחב את החלונית", "הרחב", scroll=False)
     tap("מקורות המפה", scroll=False); shot("19b-map-info", both=False); back()
-    if not has("הרחב את החלונית"): restart(); time.sleep(5)
-    tap("הרחב את החלונית", scroll=False)
-    tap("התראות", scroll=False); shot("20-notifications"); back()
+    if not has("התחל חיפוש"): restart(); time.sleep(5)
 
 def searching():
-    tap("התחל חיפוש"); time.sleep(5); dialogs("search"); adb("emu", "geo", "fix", str(LNG), str(LAT)); time.sleep(6)
-    shot("21-searching"); pages("21-searching-sheet", 2)
+    tap("התחל חיפוש", scroll=False); time.sleep(5); adb("emu", "geo", "fix", str(LNG), str(LAT)); time.sleep(6)
+    shot("21-searching"); tap("הקטן את החלונית", "הקטן", scroll=False); shot("21b-searching-collapsed", both=False)
+    tap("הרחב את החלונית", "הרחב", scroll=False)
 
 def route():
     proposal = api("POST", f"/missions/{MISSION}/polygons/{C}/scan-routes/proposal", {"spacingMeters": 100})
     api("PUT", f"/missions/{MISSION}/polygons/{C}/scan-routes", {"spacingMeters": proposal["spacingMeters"], "routes": proposal["routes"]})
-    time.sleep(10); adb("emu", "geo", "fix", str(LNG), str(LAT)); time.sleep(5); shot("22-route")
+    time.sleep(10); adb("emu", "geo", "fix", str(LNG), str(LAT)); time.sleep(5); clear_alerts(); shot("22-route")
+    adb("emu", "geo", "fix", "35.16", "31.75"); time.sleep(20); shot("22b-outside"); clear_alerts(); shot("22c-outside-card", both=False)
+    adb("emu", "geo", "fix", str(LNG), str(LAT)); time.sleep(12)
 
 def report():
-    tap("דווח על ממצא"); shot("23-report-choice")
-    tap("דיווח שטח"); time.sleep(4); shot("24-report-form"); pages("24-report-form", 2)
-    tap("שלח דיווח", scroll=False); shot("25-report-errors", both=False); pages("25-report-errors", 1)
+    clear_alerts(); tab("מפה")
+    tap("דיווח שטח", scroll=False); time.sleep(4); shot("24-report-form"); pages("24-report-form", 2)
+    tap("שלח דיווח", scroll=False); shot("25-report-errors", both=False)
     tap("ממצא / רמז"); type_into(0, "Blue cap near the stream"); hide_kb(); shot("26-report-filled", both=False)
     tap("ביטול", scroll=False); shot("27-report-cancel", both=False); tap("המשך לערוך", scroll=False)
-    tap("שלח דיווח", scroll=False); time.sleep(4); shot("28-report-sent")
-    tap("חזרה", "סגור", scroll=False)
+    tap("שלח דיווח", scroll=False); time.sleep(5); shot("28-report-sent")
+    tap("חזרה למפה", scroll=False)
 
 def sighting():
-    if not has("דווח על ממצא"): tap("מסע", scroll=False)
-    tap("דווח על ממצא"); tap("תצפית בנעדר"); time.sleep(5); shot("29-sighting"); pages("29-sighting", 2)
-    tap("שלח תצפית", scroll=False); time.sleep(4); shot("30-sighting-sent"); tap("חזרה למפה", scroll=False)
+    tap("תצפית בנעדר", scroll=False); time.sleep(5); shot("29-sighting"); pages("29-sighting", 2)
+    tap("שלח תצפית למנהל", scroll=False); time.sleep(5); shot("30-sighting-sent"); tap("חזרה למפה", scroll=False)
 
 def reports():
-    time.sleep(3); tap("דיווחים בפוליגון", scroll=False); time.sleep(3); shot("31-reports")
-    tap("Blue cap"); shot("32-report-open", both=False)
-    if has("עריכה"): tap("עריכה"); time.sleep(2); shot("33-report-edit"); back()
-    tap("מפה", scroll=False); time.sleep(4); shot("34-reports-map")
-    tap("מסע", scroll=False)
+    time.sleep(3); tab("דיווחים"); time.sleep(3); shot("31-reports"); pages("31-reports", 1)
+    if has("עריכה"): tap("עריכה", scroll=False); time.sleep(3); shot("33-report-edit"); back()
+    n = [x for x in nodes() if x["label"] == "מפה" and x["b"][1] < 2000]
+    if n: x, y = center(n[0]); sh(f"input tap {x} {y}"); time.sleep(4); shot("34-reports-map")
+    tab("מפה")
 
 def messages():
-    commander("message", "normal", "מים וציוד עזרה ראשונה מחכים בחניון העליון"); time.sleep(5); shot("35-banner-message")
-    commander("message", "important", "לשים לב לבור פתוח ליד השביל המסומן", callsign()); time.sleep(3)
-    commander("message", "critical", "להפסיק חיפוש ליד הנחל, חשש לשיטפון. אשרו קבלה"); time.sleep(5); shot("36-banner-critical")
-    tap("הודעות", scroll=False); time.sleep(3); shot("37-messages"); pages("37-messages", 2)
-    tap("קראתי ומאשר"); time.sleep(3); shot("38-messages-acked", both=False)
-    tap("מסע", scroll=False)
+    commander("message", "normal", "מים וציוד עזרה ראשונה מחכים בחניון העליון"); time.sleep(5); shot("35-alert-message"); clear_alerts()
+    commander("message", "important", "לשים לב לבור פתוח ליד השביל המסומן", callsign()); time.sleep(4); shot("35b-alert-important", both=False); clear_alerts()
+    commander("message", "critical", "להפסיק חיפוש ליד הנחל, חשש לשיטפון. אשרו קבלה"); time.sleep(5); shot("36-critical")
+    tap("קראתי ומאשר", scroll=False); time.sleep(3); tab("הודעות"); time.sleep(3); shot("37-messages"); pages("37-messages", 2)
+    tab("מפה")
 
 def pause_search():
-    time.sleep(3); tap("השהה"); time.sleep(4); shot("39-paused"); pages("39-paused-sheet", 1)
-    tap("המשך חיפוש"); time.sleep(4)
-    tap("סיימתי חיפוש"); shot("40-finish-search-confirm"); pages("40-finish-search-confirm", 1); tap("ביטול")
+    time.sleep(3); tap("השהה", scroll=False); time.sleep(4); shot("39-paused")
+    tap("המשך חיפוש", scroll=False); time.sleep(4)
+    tap("סיימתי חיפוש", scroll=False); shot("40-finish-search-confirm"); tap("חזרה לחיפוש", scroll=False)
+
+def hold():
+    n = wait("הפעל SOS", t=8); x, y = center(n)
+    return subprocess.Popen(["adb", "shell", "input", "swipe", str(x), str(y), str(x), str(y), "5000"])
 
 def sos():
-    tap("SOS, פתח", scroll=False); time.sleep(3); shot("41-sos"); pages("41-sos", 2)
-    n = wait("הפעל SOS"); x, y = center(n)
-    p = subprocess.Popen(["adb", "shell", "input", "swipe", str(x), str(y), str(x), str(y), "5000"]); time.sleep(1.8)
-    grab(OUT / "42-sos-holding.png"); p.wait(); time.sleep(5)
-    shot("43-sos-active"); pages("43-sos-active", 2)
-    tap("מסע", scroll=False); time.sleep(3); shot("44-map-sos-active")
-    tap("SOS פעיל", "SOS, פתח", scroll=False); tap("סגור SOS"); shot("45-sos-close-confirm"); tap("כן, סגור"); time.sleep(4)
-    shot("46-sos-closed", both=False); tap("מסע", scroll=False)
+    tap("SOS, פתח", scroll=False); time.sleep(3); shot("41-sos"); pages("41-sos", 1)
+    p = hold(); time.sleep(1.8); grab(OUT / "42-sos-holding.png"); p.wait(); time.sleep(5)
+    shot("43-sos-active"); pages("43-sos-active", 1)
+    tab("מפה"); time.sleep(3); shot("44-map-sos-active")
+    tab("דיווחים"); shot("44b-tab-sos-active"); tab("מפה")
+    tap("לפעולות החיפוש", scroll=False); shot("44c-map-sos-actions")
+    tap("SOS פעיל", scroll=False); time.sleep(2); tap("סגור SOS"); shot("45-sos-close-confirm"); tap("כן, סגור"); time.sleep(4)
+    shot("46-sos-closed", both=False); tab("מפה")
 
 def offline():
-    sh("svc wifi disable; svc data disable"); adb("reverse", "--remove", "tcp:3001"); time.sleep(20); shot("47-offline-map")
-    tap("דווח על ממצא"); tap("דיווח שטח"); time.sleep(3); tap("כללי"); type_into(0, "No signal here"); hide_kb()
-    tap("שלח דיווח", scroll=False); time.sleep(5); shot("48-offline-report"); tap("חזרה", "סגור", scroll=False)
-    time.sleep(3); shot("49-offline-pending", both=False)
-    tap("SOS, פתח", scroll=False); time.sleep(2)
-    n = wait("הפעל SOS"); x, y = center(n); sh(f"input swipe {x} {y} {x} {y} 5000"); time.sleep(12); shot("50-sos-not-delivered")
-    tap("מסע", scroll=False)
+    clear_alerts(); sh("svc wifi disable; svc data disable"); adb("reverse", "--remove", "tcp:3001"); time.sleep(20); shot("47-offline-map")
+    tap("דיווח שטח", scroll=False); time.sleep(3); tap("כללי"); type_into(0, "No signal here"); hide_kb()
+    tap("שלח דיווח", scroll=False); time.sleep(6); shot("48-offline-report"); tap("חזרה למפה", scroll=False)
+    time.sleep(3); shot("49-offline-pending")
+    tap("SOS, פתח", scroll=False); time.sleep(2); hold().wait(); time.sleep(12); shot("50-sos-not-delivered")
+    tab("מפה"); shot("50b-map-sos-not-delivered", both=False)
     adb("reverse", "tcp:3001", "tcp:3001"); sh("svc wifi enable; svc data enable"); time.sleep(20)
 
+def reconnect():
+    """Whatever happened offline, the rest of the walk needs the network."""
+    adb("reverse", "tcp:3001", "tcp:3001"); sh("svc wifi enable; svc data enable"); time.sleep(5); clear_alerts()
+
 def mission_pause():
-    tap("מסע", scroll=False); commander("pause"); time.sleep(8); shot("51-mission-paused"); pages("51-mission-paused-sheet", 1)
-    commander("resume"); time.sleep(8); shot("52-mission-resumed", both=False)
+    tab("מפה"); commander("pause"); time.sleep(8); shot("51-mission-paused"); clear_alerts(); shot("51b-mission-paused-sheet", both=False)
+    commander("resume"); time.sleep(8); clear_alerts(); shot("52-mission-resumed", both=False)
 
 def unassign():
     api("DELETE", f"/missions/{MISSION}/participants/{psql(f'select p.id from participations p join searchers s on s.id=p.searcher_id where s.phone=$$+972{PHONE[1:]}$$')}/assignment")
-    time.sleep(8); shot("52b-unassigned", both=False); commander("assign", callsign(), "B"); time.sleep(8); shot("52c-moved", both=False)
+    time.sleep(8); shot("52b-unassigned", both=False); commander("assign", callsign(), "B"); time.sleep(8); shot("52c-moved"); clear_alerts()
 
 def more():
-    tap("עוד", scroll=False); shot("53-more"); pages("53-more", 1)
+    tab("עוד"); shot("53-more"); pages("53-more", 1)
     tap("סיימתי פעילות"); time.sleep(3); shot("54-finish-activity"); pages("54-finish-activity", 1)
-    tap("סיים פעילות"); time.sleep(6); tap("מסע", scroll=False); shot("55-ended")
-    tap("המסעות שלי"); time.sleep(3); shot("56-mymissions")
+    tap("סיים פעילות"); time.sleep(6)
+    shot("55-ended"); tap("המסעות שלי"); time.sleep(3); shot("56-mymissions")
+    # Only this walk's own throwaway database: the seed's searchers never leave the field by themselves.
+    psql(f"update participations set status='ended', polygon_id=null, task_status=null where mission_id='{MISSION}'")
     commander("end"); time.sleep(8); restart(); time.sleep(6); shot("57-after-mission-end", both=False)
-    if has("המסעות שלי"): tap("המסעות שלי")
+    if has("המסעות שלי"): tap("המסעות שלי", scroll=False)
     time.sleep(3); shot("58-mymissions-history"); tap("מסע 0412"); time.sleep(4); shot("59-history-details"); pages("59-history-details", 2)
 
 for fn in [setup, splash, signin, name, join, waiting, tabs_unassigned, permissions, assign, searching, route, report,
-           sighting, reports, messages, pause_search, sos, offline, mission_pause, unassign, more]:
+           sighting, reports, messages, pause_search, sos, offline, reconnect, mission_pause, unassign, more]:
     step(fn.__name__, fn)
 note("done")
