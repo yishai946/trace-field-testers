@@ -83,15 +83,10 @@ shot 43-sos-active
 shot 43-sos-active-2
 shot 44-map-sos-active
 shot 44b-tab-sos-active
-shot 44c-map-sos-actions
-shot 45-sos-close-confirm
-shot 46-sos-closed
+FAIL sos: not found: ('לפעולות החיפוש',); on screen: ['SOS, פתח את מסך החירום', 'SOS', 'התקשר למנהל', 'המיקום נשלח למנהל', 'עכשיו', 'סוללה 100%', '100%', 'מפת המסע', 'מרכז אליי', 'חזור לפוליגון', 'מקורות המפה', 'SOS פעיל', 'נשלח למנהל ולמחפשים בפוליגון מדרון דרומי, 18:13', 'פרטי ה-SOS וסגירתו', 'פרטים', 'צריך עזרה? התקשר', 'התקשר למנהל', 'התקשר למנהל', 'התקשר לחירום 100', 'חירום 100', 'לפעולות החיפוש', 'לפעולות החיפוש', 'מפה', 'מפה', 'הנעדר', 'הנעדר', 'דיווחים', 'דיווחים', 'הודעות, 4 שלא נקראו', '4', 'הודעות', 'עוד', 'עוד']
 --- offline
 shot 47-offline-map
-shot 48-offline-report
-shot 49-offline-pending
-shot 50-sos-not-delivered
-shot 50b-map-sos-not-delivered
+FAIL offline: not found: ('דיווח שטח',); on screen: ['SOS, פתח את מסך החירום', 'SOS', 'התקשר למנהל', 'לא מקוון, נשמר בטלפון', 'יישלח כשהחיבור יחזור', 'סוללה 100%', '100%', 'מפת המסע', 'מרכז אליי', 'חזור לפוליגון', 'מקורות המפה', 'SOS פעיל', 'נשלח למנהל ולמחפשים בפוליגון מדרון דרומי, 18:13', 'פרטי ה-SOS וסגירתו', 'פרטים', 'צריך עזרה? התקשר', 'התקשר למנהל', 'התקשר למנהל', 'התקשר לחירום 100', 'חירום 100', 'לפעולות החיפוש', 'לפעולות החיפוש', 'מפה', 'מפה', 'הנעדר', 'הנעדר', 'דיווחים', 'דיווחים', 'הודעות, 4 שלא נקראו', '4', 'הודעות', 'עוד', 'עוד']
 --- reconnect
 --- mission_pause
 commander pause: 0 OK pause, mission is paused
@@ -104,11 +99,7 @@ $ tsx src/scripts/commander/index.ts resume
 
 shot 52-mission-resumed
 --- unassign
-shot 52b-unassigned
-commander assign: 0 OK assign, mission is active
-$ tsx src/scripts/commander/index.ts assign 1 B
-
-shot 52c-moved
+FAIL unassign: HTTP Error 409: Conflict
 --- more
 shot 53-more
 shot 53-more-2
@@ -116,11 +107,11 @@ shot 54-finish-activity
 shot 54-finish-activity-2
 shot 55-ended
 shot 56-mymissions
-commander end: 0 OK end, mission is ended_located
+commander end: 1 [ELIFECYCLE] Command failed with exit code 1.
 $ tsx src/scripts/commander/index.ts end
+POST /missions/ac83fb2f-ba52-4030-8758-a7b87f05b078/end-located: ApiRequestError: An SOS is still active
 
 shot 57-after-mission-end
 shot 58-mymissions-history
-shot 59-history-details
-shot 59-history-details-2
+FAIL more: not found: ('מסע 0412',); on screen: ['חזרה', 'חזרה', 'המסעות שלי', 'היסטוריה', 'עוד אין מסעות שהסתיימו', 'הצטרף למסע', 'הצטרף למסע', 'הפרופיל שלי', 'הפרופיל שלי']
 done
