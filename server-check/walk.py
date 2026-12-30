@@ -295,7 +295,7 @@ def sign_out_blocked():
     shot("10-signout-blocked"); tap("הבנתי", scroll=False)
 
 def sign_out():
-    finish_activity(); tap("המסעות שלי"); time.sleep(3)
+    tap("המסעות שלי"); time.sleep(3)
     tap("יציאה מהחשבון"); time.sleep(3); shot("11-signout-ask"); tap("יציאה", scroll=False); time.sleep(3); shot("11b-after-confirm-3s"); time.sleep(12); shot("11c-after-confirm-15s")
     (OUT / "logcat.txt").write_text(adb("logcat", "-d", "-s", "ReactNativeJS:*", "AndroidRuntime:E"), encoding="utf-8")
     check("signed out to the phone screen", appears("שליחת קוד", t=15))
