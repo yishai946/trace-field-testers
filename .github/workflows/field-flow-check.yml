@@ -1,0 +1,93 @@
+# Field flow check of the commit of the new APK (81b367a), against a throwaway API and database in the runner.
+name: Field flow check
+on:
+  push:
+    branches: [test/testers/field/new-server-check]
+    paths: ['server-check/*.py', 'server-check/*.sh', '.github/workflows/field-flow-check.yml']
+permissions:
+  contents: write
+concurrency:
+  group: field-flow-check
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    services:
+      db:
+        image: postgis/postgis:17-3.5
+        env: { POSTGRES_USER: trace, POSTGRES_PASSWORD: trace, POSTGRES_DB: trace }
+        ports: ['5433:5432']
+        options: --health-cmd "pg_isready -U trace" --health-interval 3s --health-retries 30
+    env:
+      DATABASE_URL: postgres://trace:trace@localhost:5433/trace
+      TEST_PHONES: '+972500000009'
+      TEST_OTP_CODE: '424242'
+      SHOTS: ${{ github.workspace }}/server-check/out
+      TRACE_DIR: ${{ github.workspace }}/.trace
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: yishai946/Trace, ref: 81b367a896588c2cb7deeba700cabdef7a0c1386, path: .trace, persist-credentials: false }
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: .trace/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - id: sha
+        run: echo "sha=$(git -C .trace rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - run: pnpm install --frozen-lockfile
+        working-directory: .trace
+      - name: Database and API
+        working-directory: .trace
+        run: |
+          pnpm db:migrate && pnpm db:seed
+          cd apps/api && nohup pnpm start > "$RUNNER_TEMP/api.log" 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:3001 && break; sleep 2; done
+      - id: apk
+        uses: actions/cache@v4
+        with: { path: app.apk, key: "flow-apk-v1-${{ steps.sha.outputs.sha }}" }
+      - if: steps.apk.outputs.cache-hit != 'true'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Build the APK (local API over adb reverse)
+        if: steps.apk.outputs.cache-hit != 'true'
+        working-directory: .trace
+        env:
+          EXPO_PUBLIC_API_URL: http://localhost:3001
+          EAS_BUILD_PROFILE: development
+          EXPO_PUBLIC_MAPTILER_API_KEY: ${{ secrets.MAPTILER_KEY }}
+        run: |
+          # Screenshot build only: a release build takes https alone (#900), and this one talks to the runner.
+          sed -i 's/if (isDev && protocol/if (protocol/' apps/field/src/api/baseUrl/index.ts
+          # Map tiles do not load on the runner, which leaves the offline download at 75% and search locked: skip the map pack.
+          sed -i 's/if (!mapLibre || !mapTilerKey || !apiBaseUrl) return;/return;/' apps/field/src/offline/mapPack/index.ts
+          cd apps/field
+          npx expo prebuild --platform android --no-install
+          sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
+          cd android
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 > "$RUNNER_TEMP/gradle.log" 2>&1 || { tail -60 "$RUNNER_TEMP/gradle.log"; exit 1; }
+          cp app/build/outputs/apk/release/*.apk "$GITHUB_WORKSPACE/app.apk"
+          git -C "$GITHUB_WORKSPACE/.trace" checkout -- apps/field
+      - run: pip install -q pillow
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash server-check/run.sh
+      - name: Commit the screenshots to this branch
+        if: always()
+        run: |
+          mkdir -p "$SHOTS"; tail -100 "$RUNNER_TEMP/api.log" > "$SHOTS/api.txt" || true
+          rm -rf .trace app.apk
+          git config user.name yishai946
+          git config user.email 126754476+yishai946@users.noreply.github.com
+          git add server-check/out && git commit -qm "test(field): flow check results from run ${{ github.run_id }}" && git pull --rebase -q && git push -q
