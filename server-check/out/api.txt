@@ -1,0 +1,14 @@
+$ tsx --import ./src/monitoring/instrument.ts src/server.ts
+{"level":40,"time":1798669726066,"phones":1,"msg":"Test phones are on: they sign in with a fixed code (TEST_PHONES)"}
+{"level":30,"time":1798669726428,"msg":"Server listening at http://127.0.0.1:3001"}
+{"level":30,"time":1798669726428,"msg":"Server listening at http://10.1.0.143:3001"}
+{"level":30,"time":1798669726428,"msg":"Server listening at http://172.18.0.1:3001"}
+{"level":40,"time":1798669726443,"missionId":"c54fd0af-9c42-4f62-af3e-3a68c9cd6dce","msg":"A mission has no terrain: asking for it"}
+{"level":40,"time":1798669727287,"reqId":"req-1","req":{"method":"GET","url":"/"},"statusCode":404,"responseTime":3,"msg":"request completed"}
+{"level":30,"time":1798670725747,"reqId":"req-2","req":{"method":"POST","url":"/api/auth/phone-number/send-otp"},"statusCode":200,"responseTime":42,"msg":"request completed"}
+{"level":40,"time":1798670737507,"reqId":"req-3","req":{"method":"POST","url":"/api/auth/phone-number/verify"},"statusCode":400,"responseTime":50,"msg":"request completed"}
+{"level":30,"time":1798670751587,"reqId":"req-4","req":{"method":"POST","url":"/api/auth/phone-number/verify"},"statusCode":200,"responseTime":23,"msg":"request completed"}
+{"level":40,"time":1798670751844,"reqId":"req-5","req":{"method":"GET","url":"/api/searchers/me"},"statusCode":404,"responseTime":21,"msg":"request completed"}
+{"level":40,"time":1798670751912,"reqId":"req-6","req":{"method":"GET","url":"/api/searchers/me"},"statusCode":404,"responseTime":6,"msg":"request completed"}
+{"level":30,"time":1798670777474,"reqId":"req-7","req":{"method":"PUT","url":"/api/searchers/me"},"statusCode":200,"responseTime":8,"msg":"request completed"}
+{"level":30,"time":1798670925642,"reqId":"req-a","req":{"method":"POST","url":"/api/auth/sign-in/email"},"statusCode":200,"responseTime":238,"msg":"request completed"}
