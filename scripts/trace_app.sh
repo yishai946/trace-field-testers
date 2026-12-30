@@ -8,7 +8,7 @@ mkdir -p "$OUT"
 cd "$GITHUB_WORKSPACE/.trace"
 git log --oneline -1
 pnpm install --frozen-lockfile
-export EXPO_PUBLIC_API_URL=https://api-production-fabb12e4.up.railway.app
+export EXPO_PUBLIC_API_URL=https://np.trace.autoffiliate.me
 cd apps/field
 npx expo prebuild --platform "$1" --no-install
 if [ "$1" = android ]; then
