@@ -228,9 +228,10 @@ def appears(*labels, t=20):
 
 def join():
     wait("הצטרפות למסע", t=30); time.sleep(3)
-    sh(f"am start -a android.intent.action.VIEW -d trace-field://j/{CODE.replace('-', '')} {PKG}"); time.sleep(6)
+    sh(f"am start -a android.intent.action.VIEW -d trace-field://j/{CODE} {PKG}"); time.sleep(6)
     check("join link opens the app on the mission preview", appears("הצטרף למסע"))
     shot("02-join-link")
+    if not has("הצטרף למסע"): type_into(0, CODE.replace("-", "")); time.sleep(4); hide_kb()
     tap("הצטרף למסע"); time.sleep(6)
 def tab(label):
     hits = [n for n in nodes() if label in n["label"] and n["b"][1] > 2080]
