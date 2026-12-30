@@ -422,8 +422,8 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
           ANTHROPIC_API_KEY: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.ANTHROPIC_API_KEY || '' }}
           PERSONA: ${{ matrix.persona }}
-          TRACE_API: https://api-production-fabb12e4.up.railway.app
-          TRACE_ORIGIN: https://command-production-dd0e7fe2.up.railway.app
+          TRACE_API: https://np.trace.autoffiliate.me
+          TRACE_ORIGIN: https://np.trace.autoffiliate.me
           COMMANDER_EMAIL: ${{ secrets.COMMANDER_EMAIL }}
           COMMANDER_PASSWORD: ${{ secrets.COMMANDER_PASSWORD }}
           # An admin opens the missions (Trace decision 118): `pnpm commander start` signs in with these.
@@ -567,8 +567,8 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PERSONA: ${{ matrix.persona }}
-          TRACE_API: https://api-production-fabb12e4.up.railway.app
-          TRACE_ORIGIN: https://command-production-dd0e7fe2.up.railway.app
+          TRACE_API: https://np.trace.autoffiliate.me
+          TRACE_ORIGIN: https://np.trace.autoffiliate.me
           COMMANDER_EMAIL: ${{ secrets.COMMANDER_EMAIL }}
           COMMANDER_PASSWORD: ${{ secrets.COMMANDER_PASSWORD }}
           # An admin opens the missions (Trace decision 118): `pnpm commander start` signs in with these.
@@ -633,8 +633,8 @@ jobs:
           BRIEF: ${{ matrix.brief }}
           NAME: ${{ matrix.name }}
           RECORD_VIDEO: ${{ inputs.record_video }}
-          TRACE_API: https://api-production-fabb12e4.up.railway.app
-          TRACE_ORIGIN: https://command-production-dd0e7fe2.up.railway.app
+          TRACE_API: https://np.trace.autoffiliate.me
+          TRACE_ORIGIN: https://np.trace.autoffiliate.me
           COMMANDER_EMAIL: ${{ secrets.COMMANDER_EMAIL }}
           COMMANDER_PASSWORD: ${{ secrets.COMMANDER_PASSWORD }}
           # An admin opens the missions (Trace decision 118): `pnpm commander start` signs in with these.
