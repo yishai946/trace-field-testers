@@ -1,28 +1,18 @@
 $ tsx --import ./src/monitoring/instrument.ts src/server.ts
-{"level":40,"time":1798671362511,"phones":1,"msg":"Test phones are on: they sign in with a fixed code (TEST_PHONES)"}
-{"level":30,"time":1798671362856,"msg":"Server listening at http://127.0.0.1:3001"}
-{"level":30,"time":1798671362857,"msg":"Server listening at http://10.1.0.222:3001"}
-{"level":30,"time":1798671362857,"msg":"Server listening at http://172.18.0.1:3001"}
-{"level":40,"time":1798671362877,"missionId":"797df5af-5be0-43b4-88ae-34def8a0dc1c","msg":"A mission has no terrain: asking for it"}
-{"level":40,"time":1798671364793,"reqId":"req-1","req":{"method":"GET","url":"/"},"statusCode":404,"responseTime":4,"msg":"request completed"}
-{"level":30,"time":1798672642909,"reqId":"req-2","req":{"method":"POST","url":"/api/auth/phone-number/send-otp"},"statusCode":200,"responseTime":86,"msg":"request completed"}
-{"level":40,"time":1798672655512,"reqId":"req-3","req":{"method":"POST","url":"/api/auth/phone-number/verify"},"statusCode":400,"responseTime":50,"msg":"request completed"}
-{"level":30,"time":1798672670044,"reqId":"req-4","req":{"method":"POST","url":"/api/auth/phone-number/verify"},"statusCode":200,"responseTime":56,"msg":"request completed"}
-{"level":40,"time":1798672670233,"reqId":"req-5","req":{"method":"GET","url":"/api/searchers/me"},"statusCode":404,"responseTime":21,"msg":"request completed"}
-{"level":40,"time":1798672670381,"reqId":"req-6","req":{"method":"GET","url":"/api/searchers/me"},"statusCode":404,"responseTime":8,"msg":"request completed"}
-{"level":30,"time":1798672697075,"reqId":"req-7","req":{"method":"PUT","url":"/api/searchers/me"},"statusCode":200,"responseTime":12,"msg":"request completed"}
-{"level":30,"time":1798672731086,"reqId":"req-a","req":{"method":"POST","url":"/api/join/JN-C94"},"statusCode":201,"responseTime":75,"msg":"request completed"}
-{"level":30,"time":1798672732446,"reqId":"req-i","req":{"method":"PUT","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participation/battery"},"statusCode":204,"responseTime":23,"msg":"request completed"}
-{"level":30,"time":1798672741522,"reqId":"req-12","req":{"method":"PUT","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participation/battery"},"statusCode":204,"responseTime":12,"msg":"request completed"}
-{"level":30,"time":1798672755164,"reqId":"req-1c","req":{"method":"POST","url":"/api/auth/sign-in/email"},"statusCode":200,"responseTime":114,"msg":"request completed"}
-{"level":30,"time":1798672755216,"reqId":"req-1e","req":{"method":"PUT","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participants/e1146470-fd89-4d76-b3ef-bbc3a5acf529/assignment"},"statusCode":200,"responseTime":26,"msg":"request completed"}
-{"level":30,"time":1798672789014,"reqId":"req-1o","req":{"method":"POST","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participation/search/start"},"statusCode":200,"responseTime":15,"msg":"request completed"}
-{"level":30,"time":1798672789557,"reqId":"req-1p","req":{"method":"PUT","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participation/gps"},"statusCode":204,"responseTime":19,"msg":"request completed"}
-{"level":30,"time":1798672803640,"reqId":"req-1w","req":{"method":"PUT","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participation/battery"},"statusCode":204,"responseTime":48,"msg":"request completed"}
-{"level":30,"time":1798672867600,"reqId":"req-2u","req":{"method":"PUT","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participation/battery"},"statusCode":204,"responseTime":42,"msg":"request completed"}
-{"level":30,"time":1798672912782,"reqId":"req-36","req":{"method":"POST","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participation/search/finish"},"statusCode":200,"responseTime":24,"msg":"request completed"}
-{"level":30,"time":1798672941980,"reqId":"req-3e","req":{"method":"POST","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participation/finish-activity"},"statusCode":200,"responseTime":19,"msg":"request completed"}
-{"level":30,"time":1798673002814,"reqId":"req-3r","req":{"method":"POST","url":"/api/join/JN-C94"},"statusCode":201,"responseTime":41,"msg":"request completed"}
-{"level":30,"time":1798673004963,"reqId":"req-3z","req":{"method":"PUT","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participation/battery"},"statusCode":204,"responseTime":16,"msg":"request completed"}
-{"level":30,"time":1798673058826,"reqId":"req-4g","req":{"method":"POST","url":"/api/missions/797df5af-5be0-43b4-88ae-34def8a0dc1c/participation/finish-activity"},"statusCode":200,"responseTime":11,"msg":"request completed"}
-{"level":30,"time":1798673087115,"reqId":"req-4p","req":{"method":"POST","url":"/api/auth/sign-out"},"statusCode":200,"responseTime":32,"msg":"request completed"}
+{"level":40,"time":1798673241881,"phones":1,"msg":"Test phones are on: they sign in with a fixed code (TEST_PHONES)"}
+{"level":30,"time":1798673242125,"msg":"Server listening at http://127.0.0.1:3001"}
+{"level":30,"time":1798673242125,"msg":"Server listening at http://10.0.134.161:3001"}
+{"level":30,"time":1798673242125,"msg":"Server listening at http://172.18.0.1:3001"}
+{"level":40,"time":1798673242141,"missionId":"38336433-7e33-472e-baa5-95d40f272510","msg":"A mission has no terrain: asking for it"}
+{"level":40,"time":1798673243506,"reqId":"req-1","req":{"method":"GET","url":"/"},"statusCode":404,"responseTime":3,"msg":"request completed"}
+{"level":30,"time":1798674126757,"reqId":"req-2","req":{"method":"POST","url":"/api/auth/phone-number/send-otp"},"statusCode":200,"responseTime":46,"msg":"request completed"}
+{"level":40,"time":1798674138554,"reqId":"req-3","req":{"method":"POST","url":"/api/auth/phone-number/verify"},"statusCode":400,"responseTime":38,"msg":"request completed"}
+{"level":30,"time":1798674152781,"reqId":"req-4","req":{"method":"POST","url":"/api/auth/phone-number/verify"},"statusCode":200,"responseTime":34,"msg":"request completed"}
+{"level":40,"time":1798674153042,"reqId":"req-5","req":{"method":"GET","url":"/api/searchers/me"},"statusCode":404,"responseTime":25,"msg":"request completed"}
+{"level":40,"time":1798674153075,"reqId":"req-6","req":{"method":"GET","url":"/api/searchers/me"},"statusCode":404,"responseTime":9,"msg":"request completed"}
+{"level":30,"time":1798674178270,"reqId":"req-7","req":{"method":"PUT","url":"/api/searchers/me"},"statusCode":200,"responseTime":12,"msg":"request completed"}
+{"level":30,"time":1798674210760,"reqId":"req-9","req":{"method":"POST","url":"/api/join/H6-FGG"},"statusCode":201,"responseTime":95,"msg":"request completed"}
+{"level":30,"time":1798674211901,"reqId":"req-i","req":{"method":"PUT","url":"/api/missions/38336433-7e33-472e-baa5-95d40f272510/participation/battery"},"statusCode":204,"responseTime":12,"msg":"request completed"}
+{"level":30,"time":1798674221058,"reqId":"req-11","req":{"method":"PUT","url":"/api/missions/38336433-7e33-472e-baa5-95d40f272510/participation/battery"},"statusCode":204,"responseTime":13,"msg":"request completed"}
+{"level":30,"time":1798674221064,"reqId":"req-12","req":{"method":"PUT","url":"/api/missions/38336433-7e33-472e-baa5-95d40f272510/participation/battery"},"statusCode":204,"responseTime":15,"msg":"request completed"}
+{"level":30,"time":1798674250216,"reqId":"req-1f","req":{"method":"POST","url":"/api/missions/38336433-7e33-472e-baa5-95d40f272510/participation/finish-activity"},"statusCode":200,"responseTime":18,"msg":"request completed"}
