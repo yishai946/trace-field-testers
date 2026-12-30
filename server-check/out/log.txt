@@ -9,28 +9,39 @@ shot 05-code-wrong
 --- name
 shot 06-name
 --- join
-FAIL join link opens the app on the mission preview
+PASS join link opens the app on the mission preview
 shot 02-join-link
-FAIL join: not found: ('הצטרף למסע',); on screen: ['הצטרפות למסע', 'סורקים או מקלידים קוד', 'כוון אל קוד ה־QR של המנהל', 'או קוד הצטרפות', 'קוד הצטרפות', 'המסעות שלי', 'המסעות שלי', 'הפרופיל שלי', 'הפרופיל שלי']
 --- permissions
 --- assign
-commander assign: 1 [ELIFECYCLE] Command failed with exit code 1.
-$ tsx src/scripts/commander/index.ts assign '' A
-callsign must be a number, got ""
+commander assign: 0 OK assign, mission is active
+$ tsx src/scripts/commander/index.ts assign 1 A
 
-FAIL map with own area and start button
+PASS map with own area and start button
 shot 03-map-own-area
 --- searching
-FAIL searching: not found: ('התחל חיפוש',); on screen: ['הצטרפות למסע', 'סורקים או מקלידים קוד', 'כוון אל קוד ה־QR של המנהל', 'או קוד הצטרפות', 'קוד הצטרפות', 'המסעות שלי', 'המסעות שלי', 'הפרופיל שלי', 'הפרופיל שלי']
+PASS search is running
+shot 04-searching
+PASS search finished
+shot 05-search-finished
 --- leave
-FAIL leave: no tab עוד
+PASS left the mission
+shot 06-left
 --- history
 shot 07-my-missions
-FAIL history: not found: ('יצאתי', 'מסע 0412'); on screen: ['חזרה', 'חזרה', 'המסעות שלי', 'היסטוריה', 'עוד אין מסעות בהיסטוריה', 'הצטרף למסע', 'הצטרף למסע', 'הפרופיל שלי', 'הפרופיל שלי', 'יציאה מהחשבון', 'יציאה מהחשבון']
+shot 08-history
+PASS history shows the left mission as read only
+PASS summary shows search time
+PASS search time is not zero
+PASS rejoin button
 --- rejoin
-FAIL rejoin: not found: ('הצטרף שוב',); on screen: ['חזרה', 'חזרה', 'המסעות שלי', 'היסטוריה', 'עוד אין מסעות בהיסטוריה', 'הצטרף למסע', 'הצטרף למסע', 'הפרופיל שלי', 'הפרופיל שלי', 'יציאה מהחשבון', 'יציאה מהחשבון']
+PASS rejoined: the tab bar is back
+shot 09-rejoined
 --- sign_out_blocked
-FAIL sign_out_blocked: no tab עוד
+PASS sign-out is blocked in a mission
+shot 10-signout-blocked
 --- sign_out
-FAIL sign_out: no tab עוד
+shot 11-signout-ask
+FAIL signed out to the phone screen
+PASS still signed out after restart
+shot 12-signed-out
 done
