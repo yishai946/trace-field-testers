@@ -1,54 +1,95 @@
 --------- beginning of main
-12-31 00:07:17.410  6937  6970 I ReactNativeJS: Running "main"
-12-31 00:07:29.938  7146  7178 I ReactNativeJS: Running "main"
-12-31 00:09:42.247  7146  7178 W ReactNativeJS: MapLibre Native [WARN] [Mbgl] {i946.tracefield}[ParseStyle]: data expressions not supported
-12-31 00:09:42.930  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 14/9790/6664=>14 for source trace-dem: HTTP status code 403
-12-31 00:09:42.933  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 10/611/416=>10 for source trace-dem: HTTP status code 403
-12-31 00:09:42.936  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 14/9791/6664=>14 for source trace-dem: HTTP status code 403
-12-31 00:09:42.937  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 14/9791/6665=>14 for source trace-dem: HTTP status code 403
-12-31 00:09:42.939  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load glyph range 1280-1535 for font stack Noto Sans Bold:( HTTP status code 403)
-12-31 00:09:42.940  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( HTTP status code 403)
-12-31 00:09:42.986  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 14/9790/6665=>14 for source trace-dem: HTTP status code 403
-12-31 00:09:43.828  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {i946.tracefield}[Style]: Failed to load source trace-base: HTTP status code 403
-12-31 00:09:44.022  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 9/305/208=>9 for source trace-dem: HTTP status code 403
-12-31 00:09:44.144  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 13/4895/3332=>13 for source trace-dem: HTTP status code 403
-12-31 00:09:44.190  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 12/2447/1666=>12 for source trace-dem: HTTP status code 403
-12-31 00:09:44.192  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 8/152/104=>8 for source trace-dem: HTTP status code 403
-12-31 00:09:44.308  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 7/76/52=>7 for source trace-dem: HTTP status code 403
-12-31 00:09:44.314  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 11/1223/833=>11 for source trace-dem: HTTP status code 403
-12-31 00:09:44.367  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 6/38/26=>6 for source trace-dem: HTTP status code 403
-12-31 00:09:44.478  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 5/19/13=>5 for source trace-dem: HTTP status code 403
-12-31 00:09:44.563  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 4/9/6=>4 for source trace-dem: HTTP status code 403
-12-31 00:09:44.691  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 3/4/3=>3 for source trace-dem: HTTP status code 403
-12-31 00:09:44.739  7146  7178 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 17}[Style]: Failed to load tile 2/2/1=>2 for source trace-dem: HTTP status code 403
-12-31 00:09:50.986  9254  9281 I ReactNativeJS: Running "main"
-12-31 00:09:53.108  9254  9281 W ReactNativeJS: MapLibre Native [WARN] [Mbgl] {i946.tracefield}[ParseStyle]: data expressions not supported
-12-31 00:09:53.110  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl-LocationComponent] Failed to obtain last location update
-12-31 00:09:53.352  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl-NativeMapView] You're calling `latLngForPixel` after the `MapView` was destroyed, were you invoking it after `onDestroy()`?
-12-31 00:09:53.352  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl-NativeMapView] You're calling `latLngForPixel` after the `MapView` was destroyed, were you invoking it after `onDestroy()`?
-12-31 00:09:53.353  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl-NativeMapView] You're calling `latLngForPixel` after the `MapView` was destroyed, were you invoking it after `onDestroy()`?
-12-31 00:09:53.353  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl-NativeMapView] You're calling `latLngForPixel` after the `MapView` was destroyed, were you invoking it after `onDestroy()`?
-12-31 00:09:53.353  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl-NativeMapView] You're calling `latLngForPixel` after the `MapView` was destroyed, were you invoking it after `onDestroy()`?
-12-31 00:09:54.610  9254  9281 W ReactNativeJS: MapLibre Native [WARN] [Mbgl] {i946.tracefield}[ParseStyle]: data expressions not supported
-12-31 00:09:54.639  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl-LocationComponent] Failed to obtain last location update
-12-31 00:09:54.791  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 14/9791/6665=>14 for source trace-dem: HTTP status code 403
-12-31 00:09:54.792  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 14/9790/6664=>14 for source trace-dem: HTTP status code 403
-12-31 00:09:54.792  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 14/9790/6665=>14 for source trace-dem: HTTP status code 403
-12-31 00:09:54.793  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( HTTP status code 403)
-12-31 00:09:54.798  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 14/9791/6664=>14 for source trace-dem: HTTP status code 403
-12-31 00:09:54.799  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 10/611/416=>10 for source trace-dem: HTTP status code 403
-12-31 00:09:54.803  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load glyph range 1280-1535 for font stack Noto Sans Bold:( HTTP status code 403)
-12-31 00:09:54.891  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {i946.tracefield}[Style]: Failed to load source trace-base: HTTP status code 403
-12-31 00:09:54.992  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 13/4895/3332=>13 for source trace-dem: HTTP status code 403
-12-31 00:09:55.005  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 9/305/208=>9 for source trace-dem: HTTP status code 403
-12-31 00:09:55.065  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 12/2447/1666=>12 for source trace-dem: HTTP status code 403
-12-31 00:09:55.067  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 8/152/104=>8 for source trace-dem: HTTP status code 403
-12-31 00:09:55.112  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 11/1223/833=>11 for source trace-dem: HTTP status code 403
-12-31 00:09:55.113  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 7/76/52=>7 for source trace-dem: HTTP status code 403
-12-31 00:09:55.187  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 6/38/26=>6 for source trace-dem: HTTP status code 403
-12-31 00:09:55.264  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 5/19/13=>5 for source trace-dem: HTTP status code 403
-12-31 00:09:55.441  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 4/9/6=>4 for source trace-dem: HTTP status code 403
-12-31 00:09:55.510  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 3/4/3=>3 for source trace-dem: HTTP status code 403
-12-31 00:09:55.568  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 2/2/1=>2 for source trace-dem: HTTP status code 403
-12-31 00:09:55.601  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 1/1/0=>1 for source trace-dem: HTTP status code 403
-12-31 00:09:55.669  9254  9281 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 13}[Style]: Failed to load tile 0/0/0=>0 for source trace-dem: HTTP status code 403
+12-31 00:28:21.424  6827  6864 I ReactNativeJS: Running "main"
+12-31 00:28:34.554  7224  7262 I ReactNativeJS: Running "main"
+12-31 00:30:44.711  7224  7262 W ReactNativeJS: MapLibre Native [WARN] [Mbgl] {i946.tracefield}[ParseStyle]: data expressions not supported
+12-31 00:30:45.686  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 14/9790/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:30:45.695  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 10/611/416=>10 for source trace-dem: HTTP status code 403
+12-31 00:30:45.698  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( HTTP status code 403)
+12-31 00:30:45.698  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 14/9791/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:30:45.698  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load glyph range 1280-1535 for font stack Noto Sans Bold:( HTTP status code 403)
+12-31 00:30:45.699  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 14/9790/6664=>14 for source trace-dem: HTTP status code 403
+12-31 00:30:45.725  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 14/9791/6664=>14 for source trace-dem: HTTP status code 403
+12-31 00:30:45.992  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {i946.tracefield}[Style]: Failed to load source trace-base: HTTP status code 403
+12-31 00:30:46.588  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 13/4895/3332=>13 for source trace-dem: HTTP status code 403
+12-31 00:30:46.588  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 9/305/208=>9 for source trace-dem: HTTP status code 403
+12-31 00:30:46.588  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 12/2447/1666=>12 for source trace-dem: HTTP status code 403
+12-31 00:30:46.620  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 8/152/104=>8 for source trace-dem: HTTP status code 403
+12-31 00:30:46.623  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 11/1223/833=>11 for source trace-dem: HTTP status code 403
+12-31 00:30:46.886  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 7/76/52=>7 for source trace-dem: HTTP status code 403
+12-31 00:30:46.976  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 6/38/26=>6 for source trace-dem: HTTP status code 403
+12-31 00:30:47.163  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 5/19/13=>5 for source trace-dem: HTTP status code 403
+12-31 00:30:47.258  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 4/9/6=>4 for source trace-dem: HTTP status code 403
+12-31 00:30:47.420  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 3/4/3=>3 for source trace-dem: HTTP status code 403
+12-31 00:30:47.544  7224  7262 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 16}[Style]: Failed to load tile 2/2/1=>2 for source trace-dem: HTTP status code 403
+12-31 00:30:53.296  9418  9442 I ReactNativeJS: Running "main"
+12-31 00:30:55.730  9418  9442 W ReactNativeJS: MapLibre Native [WARN] [Mbgl] {i946.tracefield}[ParseStyle]: data expressions not supported
+12-31 00:30:55.819  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl-LocationComponent] Failed to obtain last location update
+12-31 00:30:56.305  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load glyph range 1280-1535 for font stack Noto Sans Bold:( HTTP status code 403)
+12-31 00:30:56.306  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 14/9791/6664=>14 for source trace-dem: HTTP status code 403
+12-31 00:30:56.306  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 14/9790/6664=>14 for source trace-dem: HTTP status code 403
+12-31 00:30:56.309  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {i946.tracefield}[Style]: Failed to load source trace-base: HTTP status code 403
+12-31 00:30:56.319  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( HTTP status code 403)
+12-31 00:30:56.319  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 14/9790/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:30:56.444  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 10/611/416=>10 for source trace-dem: HTTP status code 403
+12-31 00:30:56.445  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 13/4895/3332=>13 for source trace-dem: HTTP status code 403
+12-31 00:30:56.445  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 14/9791/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:30:56.488  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 9/305/208=>9 for source trace-dem: HTTP status code 403
+12-31 00:30:56.508  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 12/2447/1666=>12 for source trace-dem: HTTP status code 403
+12-31 00:30:57.892  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 8/152/104=>8 for source trace-dem: HTTP status code 403
+12-31 00:30:57.914  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 11/1223/833=>11 for source trace-dem: HTTP status code 403
+12-31 00:30:57.963  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 7/76/52=>7 for source trace-dem: HTTP status code 403
+12-31 00:30:58.041  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 6/38/26=>6 for source trace-dem: HTTP status code 403
+12-31 00:30:58.102  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 5/19/13=>5 for source trace-dem: HTTP status code 403
+12-31 00:30:58.173  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 10}[Style]: Failed to load tile 4/9/6=>4 for source trace-dem: HTTP status code 403
+12-31 00:31:07.784  9418  9442 W ReactNativeJS: MapLibre Native [WARN] [Mbgl] {i946.tracefield}[ParseStyle]: data expressions not supported
+12-31 00:31:07.949  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {i946.tracefield}[Style]: Failed to load source trace-base: HTTP status code 403
+12-31 00:31:08.176  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9791/6666=>14 for source trace-dem: HTTP status code 403
+12-31 00:31:08.177  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9790/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:31:08.181  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9791/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:31:08.181  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 10/611/416=>10 for source trace-dem: HTTP status code 403
+12-31 00:31:08.181  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9790/6666=>14 for source trace-dem: HTTP status code 403
+12-31 00:31:08.440  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load glyph range 1280-1535 for font stack Noto Sans Bold:( HTTP status code 403)
+12-31 00:31:08.441  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( HTTP status code 403)
+12-31 00:31:08.459  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 13/4895/3333=>13 for source trace-dem: HTTP status code 403
+12-31 00:31:08.460  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 13/4895/3332=>13 for source trace-dem: HTTP status code 403
+12-31 00:31:08.460  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 9/305/208=>9 for source trace-dem: HTTP status code 403
+12-31 00:31:08.504  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 8/152/104=>8 for source trace-dem: HTTP status code 403
+12-31 00:31:08.505  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 12/2447/1666=>12 for source trace-dem: HTTP status code 403
+12-31 00:31:08.571  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 7/76/52=>7 for source trace-dem: HTTP status code 403
+12-31 00:31:08.571  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 11/1223/833=>11 for source trace-dem: HTTP status code 403
+12-31 00:31:08.634  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 6/38/26=>6 for source trace-dem: HTTP status code 403
+12-31 00:31:08.710  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 5/19/13=>5 for source trace-dem: HTTP status code 403
+12-31 00:31:08.794  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 4/9/6=>4 for source trace-dem: HTTP status code 403
+12-31 00:31:25.686  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 3/4/3=>3 for source trace-dem: HTTP status code 403
+12-31 00:31:25.858  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 2/2/1=>2 for source trace-dem: HTTP status code 403
+12-31 00:31:25.927  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9791/6666=>15 for source trace-dem: HTTP status code 403
+12-31 00:31:25.965  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9791/6665=>15 for source trace-dem: HTTP status code 403
+12-31 00:31:25.968  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 1/1/0=>1 for source trace-dem: HTTP status code 403
+12-31 00:31:26.003  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9791/6666=>14 for source trace-dem: HTTP status code 403
+12-31 00:31:26.044  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9791/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:31:26.044  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 0/0/0=>0 for source trace-dem: HTTP status code 403
+12-31 00:31:41.703  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9790/6666=>14 for source trace-dem: HTTP status code 403
+12-31 00:31:41.705  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9790/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:31:45.849  9418  9442 W ReactNativeJS: MapLibre Native [WARN] [Mbgl] {i946.tracefield}[ParseStyle]: data expressions not supported
+12-31 00:31:45.884  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {i946.tracefield}[Style]: Failed to load source trace-base: HTTP status code 403
+12-31 00:33:24.593  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9791/6666=>15 for source trace-dem: HTTP status code 403
+12-31 00:33:24.598  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9791/6665=>15 for source trace-dem: HTTP status code 403
+12-31 00:33:24.680  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9791/6666=>14 for source trace-dem: HTTP status code 403
+12-31 00:33:24.681  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 14}[Style]: Failed to load tile 14/9791/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:35:01.781  9418  9442 W ReactNativeJS: MapLibre Native [WARN] [Mbgl] {i946.tracefield}[ParseStyle]: data expressions not supported
+12-31 00:35:02.462  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 14/9790/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:35:02.462  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load glyph range 1280-1535 for font stack Noto Sans Bold:( HTTP status code 403)
+12-31 00:35:02.463  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 14/9790/6664=>14 for source trace-dem: HTTP status code 403
+12-31 00:35:02.463  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {i946.tracefield}[Style]: Failed to load source trace-base: HTTP status code 403
+12-31 00:35:02.463  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 14/9791/6664=>14 for source trace-dem: HTTP status code 403
+12-31 00:35:02.464  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 10/611/416=>10 for source trace-dem: HTTP status code 403
+12-31 00:35:02.464  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 14/9791/6665=>14 for source trace-dem: HTTP status code 403
+12-31 00:35:02.464  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load glyph range 0-255 for font stack Noto Sans Bold:( HTTP status code 403)
+12-31 00:35:02.543  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 9/305/208=>9 for source trace-dem: HTTP status code 403
+12-31 00:35:02.598  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 13/4895/3332=>13 for source trace-dem: HTTP status code 403
+12-31 00:35:02.643  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 8/152/104=>8 for source trace-dem: HTTP status code 403
+12-31 00:35:02.653  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 7/76/52=>7 for source trace-dem: HTTP status code 403
+12-31 00:35:02.655  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 12/2447/1666=>12 for source trace-dem: HTTP status code 403
+12-31 00:35:02.790  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 11/1223/833=>11 for source trace-dem: HTTP status code 403
+12-31 00:35:02.978  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 6/38/26=>6 for source trace-dem: HTTP status code 403
+12-31 00:35:03.220  9418  9442 E ReactNativeJS: MapLibre Native [ERROR] [Mbgl] {RenderThread 22}[Style]: Failed to load tile 5/19/13=>5 for source trace-dem: HTTP status code 403
