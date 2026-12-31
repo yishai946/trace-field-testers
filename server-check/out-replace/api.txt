@@ -1,0 +1,27 @@
+$ tsx --import ./src/monitoring/instrument.ts src/server.ts
+{"level":40,"time":1798679666348,"phones":1,"msg":"Test phones are on: they sign in with a fixed code (TEST_PHONES)"}
+{"level":30,"time":1798679666635,"msg":"Server listening at http://127.0.0.1:3001"}
+{"level":30,"time":1798679666635,"msg":"Server listening at http://10.1.0.161:3001"}
+{"level":30,"time":1798679666635,"msg":"Server listening at http://172.18.0.1:3001"}
+{"level":40,"time":1798679666653,"missionId":"965b96ec-2014-4158-8296-4a59905af1d8","msg":"A mission has no terrain: asking for it"}
+{"level":40,"time":1798679666784,"reqId":"req-1","req":{"method":"GET","url":"/"},"statusCode":404,"responseTime":4,"msg":"request completed"}
+{"level":30,"time":1798680851824,"reqId":"req-2","req":{"method":"POST","url":"/api/auth/phone-number/send-otp"},"statusCode":200,"responseTime":42,"msg":"request completed"}
+{"level":40,"time":1798680864073,"reqId":"req-3","req":{"method":"POST","url":"/api/auth/phone-number/verify"},"statusCode":400,"responseTime":74,"msg":"request completed"}
+{"level":30,"time":1798680878413,"reqId":"req-4","req":{"method":"POST","url":"/api/auth/phone-number/verify"},"statusCode":200,"responseTime":70,"msg":"request completed"}
+{"level":40,"time":1798680878701,"reqId":"req-5","req":{"method":"GET","url":"/api/searchers/me"},"statusCode":404,"responseTime":34,"msg":"request completed"}
+{"level":40,"time":1798680878830,"reqId":"req-6","req":{"method":"GET","url":"/api/searchers/me"},"statusCode":404,"responseTime":25,"msg":"request completed"}
+{"level":30,"time":1798680905461,"reqId":"req-7","req":{"method":"PUT","url":"/api/searchers/me"},"statusCode":200,"responseTime":9,"msg":"request completed"}
+{"level":30,"time":1798680939144,"reqId":"req-a","req":{"method":"POST","url":"/api/join/96-DTB"},"statusCode":201,"responseTime":81,"msg":"request completed"}
+{"level":30,"time":1798680940309,"reqId":"req-i","req":{"method":"PUT","url":"/api/missions/965b96ec-2014-4158-8296-4a59905af1d8/participation/battery"},"statusCode":204,"responseTime":15,"msg":"request completed"}
+{"level":30,"time":1798680949382,"reqId":"req-v","req":{"method":"PUT","url":"/api/missions/965b96ec-2014-4158-8296-4a59905af1d8/participation/battery"},"statusCode":204,"responseTime":21,"msg":"request completed"}
+{"level":30,"time":1798680963256,"reqId":"req-1d","req":{"method":"POST","url":"/api/auth/sign-in/email"},"statusCode":200,"responseTime":108,"msg":"request completed"}
+{"level":30,"time":1798680963310,"reqId":"req-1f","req":{"method":"PUT","url":"/api/missions/965b96ec-2014-4158-8296-4a59905af1d8/participants/1edb9b7b-3a91-4ba9-9206-494042166e57/assignment"},"statusCode":200,"responseTime":29,"msg":"request completed"}
+{"level":30,"time":1798680997214,"reqId":"req-1p","req":{"method":"POST","url":"/api/missions/965b96ec-2014-4158-8296-4a59905af1d8/participation/search/start"},"statusCode":200,"responseTime":25,"msg":"request completed"}
+{"level":30,"time":1798680997828,"reqId":"req-1q","req":{"method":"PUT","url":"/api/missions/965b96ec-2014-4158-8296-4a59905af1d8/participation/gps"},"statusCode":204,"responseTime":6,"msg":"request completed"}
+{"level":30,"time":1798681012956,"reqId":"req-1x","req":{"method":"PUT","url":"/api/missions/965b96ec-2014-4158-8296-4a59905af1d8/participation/battery"},"statusCode":204,"responseTime":27,"msg":"request completed"}
+{"level":30,"time":1798681077062,"reqId":"req-2v","req":{"method":"PUT","url":"/api/missions/965b96ec-2014-4158-8296-4a59905af1d8/participation/battery"},"statusCode":204,"responseTime":18,"msg":"request completed"}
+{"level":30,"time":1798681116142,"reqId":"req-36","req":{"method":"POST","url":"/api/missions/965b96ec-2014-4158-8296-4a59905af1d8/participation/search/finish"},"statusCode":200,"responseTime":23,"msg":"request completed"}
+{"level":30,"time":1798681145877,"reqId":"req-3e","req":{"method":"POST","url":"/api/missions/965b96ec-2014-4158-8296-4a59905af1d8/participation/finish-activity"},"statusCode":200,"responseTime":33,"msg":"request completed"}
+{"level":30,"time":1798681206991,"reqId":"req-3t","req":{"method":"POST","url":"/api/join/96-DTB"},"statusCode":201,"responseTime":18,"msg":"request completed"}
+{"level":30,"time":1798681266004,"reqId":"req-42","req":{"method":"POST","url":"/api/missions/965b96ec-2014-4158-8296-4a59905af1d8/participation/finish-activity"},"statusCode":200,"responseTime":14,"msg":"request completed"}
+{"level":30,"time":1798681294206,"reqId":"req-4c","req":{"method":"POST","url":"/api/auth/sign-out"},"statusCode":200,"responseTime":22,"msg":"request completed"}
