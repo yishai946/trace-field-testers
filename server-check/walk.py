@@ -295,6 +295,7 @@ def sign_out_blocked():
     shot("10-signout-blocked"); tap("הבנתי", scroll=False)
 
 def sign_out():
+    if has("עוד"): finish_activity()
     tap("המסעות שלי"); time.sleep(3)
     tap("יציאה מהחשבון"); time.sleep(3); shot("11-signout-ask"); tap("יציאה", scroll=False); time.sleep(3); shot("11b-after-confirm-3s"); time.sleep(12); shot("11c-after-confirm-15s")
     (OUT / "logcat.txt").write_text(adb("logcat", "-d", "-s", "ReactNativeJS:*", "AndroidRuntime:E"), encoding="utf-8")
@@ -303,6 +304,6 @@ def sign_out():
     check("still signed out after restart", appears("שליחת קוד", t=15))
     shot("12-signed-out")
 
-for fn in [setup, splash, signin, name, join, permissions, leave, sign_out]:
+for fn in [setup, splash, signin, name, join, permissions, assign, searching, leave, history, rejoin, sign_out_blocked, sign_out]:
     step(fn.__name__, fn)
 note("done")
