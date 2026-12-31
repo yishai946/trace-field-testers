@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { repository: yishai946/Trace, ref: 84e3c18d952e913fab36da5cbe5d09d5ef902d87, path: .trace, persist-credentials: false }
+        with: { repository: yishai946/Trace, ref: 16a8f471b90cbeb50cd510d0ed0eb67375a58383, path: .trace, persist-credentials: false }
       - uses: pnpm/action-setup@v4
         with: { package_json_file: .trace/package.json }
       - uses: actions/setup-node@v4
